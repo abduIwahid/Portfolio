@@ -65,6 +65,27 @@ export const projects: Project[] = [
     repo: 'https://github.com/abduIwahid/planbanao', demo: 'https://planbanao.vercel.app', accent: 'orange'
   },
   {
+    slug: 'digitnet', name: 'DigitNet', category: 'Machine Learning', kind: 'Neural network \u00b7 From scratch',
+    summary: 'A neural network written entirely by hand in NumPy \u2014 no TensorFlow, no scikit-learn \u2014 that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.5% on MNIST, plus a \'not a digit\' class that rejects scribbles instead of guessing.',
+    problem: 'Digit recognition is usually taught as a library call, and a standard classifier answers everything: draw a meaningless scribble and it still names a digit, confidently. Both hide what a neural network actually is \u2014 and what it does not know.',
+    role: 'Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).', status: 'Programming for AI (AIC270) semester project, COMSATS University Islamabad, Attock Campus \u2014 live demo, November 2026.', featured: true,
+    stack: ['Python', 'NumPy', 'JavaScript', 'MediaPipe Hands'],
+    highlights: ['Hand-written backpropagation, no ML libraries', '98.51% MNIST test accuracy', '\'Not a digit\' rejection class \u2014 95.8% of unseen junk drawings refused', 'Live neuron visualisation and webcam air-writing'],
+    approach: [
+      { title: 'No libraries, by hand', body: 'The forward pass, softmax cross-entropy loss and backpropagation are implemented directly in NumPy \u2014 matrix multiplies, He initialisation and mini-batch gradient descent \u2014 with nothing between the mathematics and the code.' },
+      { title: 'Taught the way MNIST was made', body: 'Every drawing is preprocessed exactly like the dataset: cropped to its bounding box, fitted into a 20\u00d720 box and centred by mass. Training on shifted and rotated copies lifted accuracy on simulated hand-drawn digits from 66% to 98.7%.' },
+      { title: 'Allowed to say no', body: 'An eleventh output class is trained on tens of thousands of synthetic non-digit drawings \u2014 random strokes, shapes and half-erased digits \u2014 so the network can answer "not a digit" instead of forcing a guess, and the demo refuses any answer below 80% confidence.' }
+    ],
+    evidence: [
+      { label: 'Test accuracy', value: '98.51% on MNIST', note: '9,851 of the 10,000 held-out test digits classified correctly; best digit 1 at 99.65%, hardest digit 5 at 97.76%.' },
+      { label: 'Rejection', value: '95.8% of junk refused', note: 'Held-out non-digit drawings the model never trained on; only 0.12% of real digits are wrongly rejected.' },
+      { label: 'Parameters', value: '109,451', note: '784 \u2192 128 \u2192 64 \u2192 11 fully connected network; the same trained weights run in Python and in the browser demo.' },
+      { label: 'Training set', value: '189,000 images', note: '165,000 augmented digit images plus 24,000 synthetic non-digit drawings, trained for 12 epochs of mini-batch SGD.' }
+    ],
+    limitations: ['Digits only: the network reads 0\u20139. Letters (EMNIST) are a documented extension, not part of this build.', 'Softmax confidence is not certainty \u2014 a small share of unusual scribbles still passes the rejection class and the confidence gate, which is why the demo always shows the full probability bars instead of hiding them.'],
+    repo: 'https://github.com/abduIwahid/handwritten-digit-recognition', demo: 'https://drawdigits.vercel.app', accent: 'ink'
+  },
+  {
     slug: 'customer-churn-prediction', name: 'Customer Churn Prediction', category: 'Machine Learning', kind: 'Classification · Coursework',
     summary: 'A supervised-learning study comparing classification approaches for identifying customers who may leave a service.',
     problem: 'Retention teams need useful risk signals, but classifying churn requires more than selecting a model with a high headline accuracy. Precision, recall, F1, class balance, and the decision threshold all matter.',

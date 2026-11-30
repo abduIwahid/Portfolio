@@ -68,7 +68,7 @@ export const projects: Project[] = [
     slug: 'digitnet', name: 'DigitNet', category: 'Machine Learning', kind: 'Neural network \u00b7 From scratch',
     summary: 'A neural network written entirely by hand in NumPy \u2014 no TensorFlow, no scikit-learn \u2014 that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.5% on MNIST, plus a \'not a digit\' class that rejects scribbles instead of guessing.',
     problem: 'Digit recognition is usually taught as a library call, and a standard classifier answers everything: draw a meaningless scribble and it still names a digit, confidently. Both hide what a neural network actually is \u2014 and what it does not know.',
-    role: 'Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).', status: 'Programming for AI (AIC270) semester project, COMSATS University Islamabad, Attock Campus \u2014 live demo, November 2026.', featured: true,
+    role: 'Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).', status: 'Programming for AI (AIC270) semester project, COMSATS Attock \u2014 live demo, Nov 2026.', featured: true,
     stack: ['Python', 'NumPy', 'JavaScript', 'MediaPipe Hands'],
     highlights: ['Hand-written backpropagation, no ML libraries', '98.51% MNIST test accuracy', '\'Not a digit\' rejection class \u2014 95.8% of unseen junk drawings refused', 'Live neuron visualisation and webcam air-writing'],
     approach: [

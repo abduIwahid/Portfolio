@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/cv' },
 };
 
-const CV_PROJECT_SLUGS = ['medisight-ai', 'digitnet', 'planbanao', 'customer-churn-prediction', 'study-hub'];
+const CV_PROJECT_SLUGS = ['apna-kiryana', 'planbanao', 'medisight-ai', 'digitnet', 'relief-planner'];
 
 const SKILL_GROUPS: { title: string; items: string }[] = [
   { title: 'Languages', items: 'Python, Java, C++, JavaScript, TypeScript, HTML, CSS' },

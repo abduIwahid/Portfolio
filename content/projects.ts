@@ -40,7 +40,7 @@ export const projects: Project[] = [
       { label: 'Channel', value: 'WhatsApp, live', note: 'Orders arrive and are answered on WhatsApp via the Green API; the owner sees them in a dashboard with a decision queue.' }
     ],
     limitations: ['One store with a small seeded catalogue (6 products, 10 customers); it is a one-day hackathon build, not a multi-store platform.', 'The WhatsApp ordering store is held in memory per session, so a server cold start resets an in-progress WhatsApp conversation.', 'Product-photo recognition is less reliable than handwritten lists; a photo of a list is the dependable input.'],
-    repo: 'https://github.com/abduIwahid/hacksphere-r2', demo: 'https://hacksphere-r2.vercel.app', accent: 'orange'
+    repo: 'https://github.com/abduIwahid/apna-kiryana', demo: 'https://apna-kiryana.vercel.app', accent: 'orange'
   },
 
   {

@@ -22,27 +22,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'medisight-ai', name: 'WhyRisk', category: 'Machine Learning', kind: 'ML engineering · Internship',
-    summary: 'A live explainable healthcare risk platform: a LightGBM diabetes risk model trained on 70,692 health records (BRFSS), with patient‑level SHAP explanations and role‑based access for patients, doctors, and admins.',
-    problem: 'Healthcare prediction work is not only about producing a score. Models need reproducible experiments, understandable feature contributions, and clear boundaries around what a prediction can and cannot say.',
-    role: 'Designed and built as Machine Learning Intern (Remote) at Ezitech Institute (Eziline Software House); maintained and improved since.', status: 'Built during internship, Jul–Sep 2026. Live and actively maintained.', featured: true,
-    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'MLflow', 'FastAPI', 'Next.js', 'TypeScript', 'Supabase', 'Docker'],
-    highlights: ['Model training and benchmarking across seven de-identified healthcare dataset domains', 'SHAP-based explanation workflow exposed through a FastAPI service', 'Experiment tracking with MLflow and an interface for reviewing model behaviour', 'MLOps-oriented drift monitoring and retraining workflow documented in the project'],
+    slug: 'apna-kiryana', name: 'Apna Kiryana', category: 'Applied AI', kind: 'Hackathon · Conversational commerce',
+    summary: 'A WhatsApp ordering system for a kiryana and wholesale store, built in one day at HackSphere \'26 Round 2. Customers order by WhatsApp text, voice note, or a photo of a handwritten list; the system reads the order, checks live stock, applies bulk pricing and credit limits, and replies on WhatsApp — while risky orders (500 kg of sugar, duplicates, large credit from a new number) are stopped and routed to the owner. The model only reads; every price and rule is computed in code.',
+    problem: 'A kiryana and wholesale shop takes its orders on WhatsApp, in whatever form the customer finds easiest: a typed message, a voice note, or a photo of a handwritten list, in English, Roman Urdu or Urdu. Each order has to be read, matched to real stock, priced at the right bulk rate, and checked against the customer\'s credit before it is promised. A wrong guess on quantity or price is the shop\'s money, so the system is not allowed to guess at all.',
+    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 2, GDG On Campus CUI Attock — 5 Dec 2026. Placed 10th.', featured: true,
+    stack: ['Python', 'Groq', 'Whisper', 'Next.js', 'Supabase', 'Green API'],
+    highlights: ['WhatsApp orders accepted in three forms: typed text, voice notes transcribed with Whisper, and photos of handwritten lists read by a vision model', 'Local units understood: dedh is 1.5, a paao is 250 g, a darjan is 12; orders can be placed in English, Roman Urdu or Urdu', 'Live stock with exact-price substitutes: when the ordered milk was out of stock, the system offered the alternative and stated the exact Rs 20 saving', 'Risk rules in code: quantity sanity, duplicates within 2 minutes, a credit-limit gate that routes large credit from a new number to the owner, and complaints sent straight to the owner', 'Owner dashboard with a decision queue; a confirmed order can be edited by chat and reissued as invoice v2'],
     approach: [
-      { title: 'Prepare and compare', body: 'The workflow organizes dataset-specific preprocessing and classifier benchmarking, rather than treating different clinical prediction tasks as one interchangeable problem.' },
-      { title: 'Track experiments', body: 'MLflow provides a record of model runs so evaluation can be compared and revisited instead of relying on notebook state.' },
-      { title: 'Expose explanations', body: 'SHAP is used to inspect feature contributions. Explanations describe model behaviour; they are not clinical reasoning or proof of causality.' },
-      { title: 'Serve the workflow', body: 'A FastAPI service connects model operations to a Next.js interface, with Supabase used for application data and supporting functionality.' }
+      { title: 'The models read', body: 'Three models only read: gpt-oss-20b extracts the order from text, Whisper large-v3 transcribes voice notes, and a vision model reads handwritten list photos. Each returns structured items; none of them touches a price.' },
+      { title: 'The code decides', body: 'Matching against the catalogue, live stock, bulk pricing, per-customer credit limits and the final total are computed in deterministic Python, so every figure on the receipt is exact and auditable.' },
+      { title: 'Risk stops at the owner', body: 'Quantity sanity checks, duplicate detection within 2 minutes, and the credit gate all run before confirmation. Anything doubtful is not guessed: it is routed to the owner\'s decision queue with the reason attached.' }
     ],
     evidence: [
-      { label: 'Evaluation', value: '0.8222 AUC–ROC', note: 'LightGBM diabetes risk model on a held-out test split (BRFSS, 70,692 records); the live model card documents the full evaluation.' },
-      { label: 'Score check', value: '0.8222, not 0.83', note: "Not the internship's 0.83. That was the best across seven datasets. This 0.8222 is the live model alone, on its held-out test split." },
-      { label: 'Datasets', value: '7 domains', note: 'De-identified healthcare dataset domains described in project documentation.' },
-      { label: 'Reproducibility', value: 'MLflow', note: 'Experiment tracking is part of the documented stack.' }
+      { label: 'Tests', value: '47/47 engine tests', note: 'The ordering engine\'s regression suite passes end to end: extraction, matching, pricing, edits and every risk rule.' },
+      { label: 'Verified order', value: 'Rs 1,450 confirmed', note: '2 kg Super Kernel Basmati rice plus milk, confirmed live; the out-of-stock milk was substituted with the exact Rs 20 saving stated to the customer.' },
+      { label: 'Verified edit', value: 'Rs 1,870, invoice v2', note: 'The same order edited by chat (rice raised to 5 kg, eggs removed) and reissued as a second invoice version.' },
+      { label: 'Channel', value: 'WhatsApp, live', note: 'Orders arrive and are answered on WhatsApp via the Green API; the owner sees them in a dashboard with a decision queue.' }
     ],
-    limitations: ['Results depend on the dataset, target definition, split strategy, and class balance; a single score should not be generalized across clinical use cases.', 'The system is a technical project, not a certified medical device or a substitute for professional judgement.', 'Dataset-level details and evaluation protocols should be reviewed in the repository before using results for research conclusions.'],
-    repo: 'https://github.com/abduIwahid/WhyRisk', demo: 'https://whyrisk.vercel.app/welcome', accent: 'orange'
+    limitations: ['One store with a small seeded catalogue (6 products, 10 customers); it is a one-day hackathon build, not a multi-store platform.', 'The WhatsApp ordering store is held in memory per session, so a server cold start resets an in-progress WhatsApp conversation.', 'Product-photo recognition is less reliable than handwritten lists; a photo of a list is the dependable input.'],
+    repo: 'https://github.com/abduIwahid/hacksphere-r2', demo: 'https://hacksphere-r2.vercel.app', accent: 'orange'
   },
+
   {
     slug: 'planbanao', name: 'Plan Banao', category: 'Applied AI', kind: 'Hackathon V2 · Agent system',
     summary: 'An agent system built in one day at MTM Hackathon \'26 that reads a pack of scattered messages — emails, WhatsApp texts and notices in English and Roman Urdu — and produces a complete, validated plan for a 4-hour hackathon: venue, schedule, food, judging and budget. The language model only reads; every decision and figure is computed and checked in code.',
@@ -64,6 +64,30 @@ export const projects: Project[] = [
     limitations: ['On the unseen judging pack the venue check failed honestly (5 of 6): the step-free access requirement did not textually match the venue\'s ramp-access wording, so a cheaper non-compliant hall was selected and the validator flagged it.', 'The system plans one event shape — a single-day hackathon. It is a one-day hackathon build, not a general event-planning platform.'],
     repo: 'https://github.com/abduIwahid/planbanao', demo: 'https://planbanao.vercel.app', accent: 'orange'
   },
+
+  {
+    slug: 'medisight-ai', name: 'WhyRisk', category: 'Machine Learning', kind: 'ML engineering · Internship',
+    summary: 'A live explainable healthcare risk platform: a LightGBM diabetes risk model trained on 70,692 health records (BRFSS), with patient‑level SHAP explanations and role‑based access for patients, doctors, and admins.',
+    problem: 'Healthcare prediction work is not only about producing a score. Models need reproducible experiments, understandable feature contributions, and clear boundaries around what a prediction can and cannot say.',
+    role: 'Designed and built as Machine Learning Intern (Remote) at Ezitech Institute (Eziline Software House); maintained and improved since.', status: 'Built during internship, Jul–Sep 2026. Live and actively maintained.', featured: true,
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'MLflow', 'FastAPI', 'Next.js', 'TypeScript', 'Supabase', 'Docker'],
+    highlights: ['Model training and benchmarking across seven de-identified healthcare dataset domains', 'SHAP-based explanation workflow exposed through a FastAPI service', 'Experiment tracking with MLflow and an interface for reviewing model behaviour', 'MLOps-oriented drift monitoring and retraining workflow documented in the project'],
+    approach: [
+      { title: 'Prepare and compare', body: 'The workflow organizes dataset-specific preprocessing and classifier benchmarking, rather than treating different clinical prediction tasks as one interchangeable problem.' },
+      { title: 'Track experiments', body: 'MLflow provides a record of model runs so evaluation can be compared and revisited instead of relying on notebook state.' },
+      { title: 'Expose explanations', body: 'SHAP is used to inspect feature contributions. Explanations describe model behaviour; they are not clinical reasoning or proof of causality.' },
+      { title: 'Serve the workflow', body: 'A FastAPI service connects model operations to a Next.js interface, with Supabase used for application data and supporting functionality.' }
+    ],
+    evidence: [
+      { label: 'Evaluation', value: '0.8222 AUC–ROC', note: 'LightGBM diabetes risk model on a held-out test split (BRFSS, 70,692 records); the live model card documents the full evaluation.' },
+      { label: 'Score check', value: '0.8222, not 0.83', note: "Not the internship's 0.83. That was the best across seven datasets. This 0.8222 is the live model alone, on its held-out test split." },
+      { label: 'Datasets', value: '7 domains', note: 'De-identified healthcare dataset domains described in project documentation.' },
+      { label: 'Reproducibility', value: 'MLflow', note: 'Experiment tracking is part of the documented stack.' }
+    ],
+    limitations: ['Results depend on the dataset, target definition, split strategy, and class balance; a single score should not be generalized across clinical use cases.', 'The system is a technical project, not a certified medical device or a substitute for professional judgement.', 'Dataset-level details and evaluation protocols should be reviewed in the repository before using results for research conclusions.'],
+    repo: 'https://github.com/abduIwahid/WhyRisk', demo: 'https://whyrisk.vercel.app/welcome', accent: 'orange'
+  },
+
   {
     slug: 'digitnet', name: 'DigitNet', category: 'Machine Learning', kind: 'Neural network \u00b7 From scratch',
     summary: 'A neural network written entirely by hand in NumPy \u2014 no TensorFlow, no scikit-learn \u2014 that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.5% on MNIST, plus a \'not a digit\' class that rejects scribbles instead of guessing.',
@@ -86,46 +110,40 @@ export const projects: Project[] = [
     repo: 'https://github.com/abduIwahid/handwritten-digit-recognition', demo: 'https://drawdigits.vercel.app', accent: 'ink'
   },
   {
-    slug: 'customer-churn-prediction', name: 'Customer Churn Prediction', category: 'Machine Learning', kind: 'Classification · Coursework',
-    summary: 'A supervised-learning study comparing classification approaches for identifying customers who may leave a service.',
-    problem: 'Retention teams need useful risk signals, but classifying churn requires more than selecting a model with a high headline accuracy. Precision, recall, F1, class balance, and the decision threshold all matter.',
-    role: 'Team coursework project; model experimentation and analysis are represented in the public repository.', status: 'Customer Churn Prediction', featured: true,
-    stack: ['Python', 'Pandas', 'NumPy', 'scikit‑learn', 'Matplotlib', 'Seaborn'],
-    highlights: ['Data cleaning and exploratory analysis', 'Compared Logistic Regression, Random Forest, and an MLP classifier', 'Explored clustering as a complementary unsupervised view of customer groups', 'Selected Logistic Regression for the reported baseline result'],
+    slug: 'relief-planner', name: 'Relief Planner', category: 'Applied AI', kind: 'Hackathon · Optimization',
+    summary: 'A relief-distribution planner built in one day at HackSphere \'26 Round 1 — placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation\'s constraints from the brief; the plan itself — trucks, routes, warehouse allocation — is computed entirely in deterministic Python and passes eight self-checks before it is shown.',
+    problem: 'A relief operation is briefed in prose: how many people, which warehouses, how many trucks, what each area needs. Turning that into a distribution plan by hand is slow arithmetic under pressure, and a plausible-sounding plan can still break a hard limit. The planner has to respect every constraint in the brief and show that it did.',
+    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 1, CUI Attock — 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).', featured: true,
+    stack: ['Python', 'Groq'],
+    highlights: ['One command runs the whole system: python relief-system/run.py takes a brief file and produces the plan', 'Python standard library only; the model reads the brief in JSON mode and every figure in the plan is computed in code', 'Eight self-checks run on every plan before it is shown', 'Placed 7th of 20+ teams with 88.5/100 and qualified for Round 2'],
     approach: [
-      { title: 'Understand the data', body: 'Inspect feature types, missingness, distributions, and the churn label before fitting models.' },
-      { title: 'Build baselines', body: 'Compare a linear model with tree-based and neural approaches to understand trade-offs in performance and interpretability.' },
-      { title: 'Evaluate the right things', body: 'Report accuracy alongside F1 and other class-sensitive metrics so the model is not judged on a single number.' },
-      { title: 'Keep the output actionable', body: 'The project is an educational prediction workflow; it does not claim to be a production retention platform.' }
+      { title: 'The model reads', body: 'gpt-oss-20b via Groq, in JSON mode, extracts the operation\'s constraints from the brief: people, warehouses, trucks, and what each area needs. It returns structure only.' },
+      { title: 'The code plans', body: 'Truck allocation, routes, and warehouse assignment are computed in deterministic Python from the standard library. The arithmetic is exact and can be re-run and audited.' },
+      { title: 'Checks before it is shown', body: 'Eight self-checks run on every plan. A plan that fails one is not presented as valid.' }
     ],
     evidence: [
-      { label: 'Accuracy', value: '84%', note: 'Owner-confirmed CV figure; verify exact split and evaluation setup in the repository before direct comparisons.' },
-      { label: 'F1 score', value: '71%', note: 'Owner-confirmed CV figure; F1 depends on the positive class and decision threshold.' },
-      { label: 'Selected baseline', value: 'Logistic Regression', note: 'Reported as the selected model in the CV.' }
+      { label: 'Result', value: '7th of 20+ teams, 88.5/100', note: 'HackSphere \'26 Round 1, GDG On Campus CUI Attock, 4 Dec 2026; the score qualified the team for Round 2.' },
+      { label: 'Plan quality', value: '22/25', note: 'Judges\' score for the distribution plan itself.' },
+      { label: 'AI integration', value: '22/25', note: 'Judges\' score for how the model is integrated: it reads, the code decides.' },
+      { label: 'Integrity', value: '15/15 on efficiency and integrity', note: 'Full marks for efficiency and integrity; wrong-message handling scored 14/15, UI 8/10, presentation 7.5/10.' }
     ],
-    limitations: ['The reported values need to be interpreted in the context of the data split and class distribution.', 'A coursework result is not evidence of production performance or causal drivers of churn.', 'Clustering is exploratory and should not be interpreted as ground-truth customer segments without validation.'],
-    repo: 'https://github.com/abduIwahid/Churnex', demo: 'https://churnex.vercel.app', accent: 'ink'
+    limitations: ['Built for one brief format in a one-day round; a differently structured brief would need the extraction step revisited.', 'The live demo needs its Groq key configured before the extraction step can run.'],
+    repo: 'https://github.com/abduIwahid/combits-hackathon-2026', demo: 'https://combits-hackathon-2026.vercel.app', accent: 'orange'
   },
+
   {
-    slug: 'predictly', name: 'Predictly', category: 'Applied AI', kind: 'Property intelligence · Web app',
-    summary: 'A real-estate valuation dashboard that combines market context with transparent, local image-quality signals.',
-    problem: 'Property estimates are easy to present as precise even when inputs are incomplete. Predictly separates its estimate from image-derived signals and makes the supporting context visible.',
-    role: 'Personal project; implementation and limitations are described in the public repository.', status: 'Real-Estate Valuation Web App', featured: true,
-    stack: ['Python', 'Flask', 'Pillow', 'JavaScript', 'Leaflet'],
-    highlights: ['Property estimates for Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan', 'Local image analysis for brightness, colour richness, contrast, and sharpness', 'PDF report, historical-trend views, map exploration, and mortgage estimate', 'Comparable listings and amenity adjustments are presented as contextual features, not independently verified market data'],
-    approach: [
-      { title: 'Capture the property context', body: 'The interface gathers location and property details to build a structured estimate request.' },
-      { title: 'Inspect image quality', body: 'Pillow-based image processing calculates visual properties such as brightness and sharpness. These are image signals, not a learned property-valuation model.' },
-      { title: 'Present a range of context', body: 'Maps, trend views, and a report help users inspect the estimate and its assumptions in one place.' }
-    ],
-    evidence: [
-      { label: 'Image analysis', value: 'Local processing', note: 'Pillow-based image features; no external vision API is required for this analysis.' },
-      { label: 'Coverage', value: '6 cities', note: 'Cities listed in the project README.' },
-      { label: 'Report', value: 'PDF export', note: 'The app includes a property report workflow.' }
-    ],
-    limitations: ['The visual features are not a trained computer-vision valuation model.', 'Comparable listings and market context may be illustrative or mocked; the estimate should not be treated as a certified appraisal.', 'Property prices change over time and require verified, current market data for real decisions.'],
-    repo: 'https://github.com/abduIwahid/Predictly', demo: 'https://predict-home.vercel.app', accent: 'paper'
+    slug: 'study-hub', name: 'Study Hub', category: 'Web Engineering', kind: 'FA24-BAI',
+    summary: 'A course-resource web app for organizing lecture notes, PDFs, CDFs, and lab manuals with search and study helpers.',
+    problem: 'Course materials can be scattered across multiple sources. Study Hub provides a single searchable place for students to find and revisit resources.',
+    role: 'Personal/academic project; included in the owner-provided CV.', status: 'All Course Materials are Available', featured: true,
+    stack: ['JavaScript', 'PWA', 'GitHub API', 'Gemini API'],
+    highlights: ['Resources organized across four courses', 'Search, type filters, favorites, and recently viewed items', 'PWA support and password-protected admin workflow', 'Optional AI-generated study summaries, quizzes, and viva questions'],
+    approach: [{ title: 'Organize course content', body: 'A searchable resource catalogue gives course material consistent metadata and a simpler discovery flow.' }, { title: 'Support revision', body: 'Study helpers can turn selected material into summaries and practice prompts; generated content should be checked against the source material.' }],
+    evidence: [{ label: 'Coverage', value: '4 courses', note: 'CV description of the current resource hub.' }],
+    limitations: ['AI-generated summaries or questions may contain errors and require review.', 'Resource availability depends on the configured content source and repository access.', 'Do not expose administrative credentials or private course materials in a public deployment.'],
+    repo: 'https://github.com/abduIwahid/fa24-bai', demo: 'https://fa24-bai.vercel.app', accent: 'paper'
   },
+
   {
     slug: 'nearsend', name: 'NearSend', category: 'Web Engineering', kind: 'Browser-to-browser file transfer',
     summary: 'Private nearby file sharing designed to move files between devices without accounts, cloud uploads, or share links.',
@@ -146,6 +164,50 @@ export const projects: Project[] = [
     limitations: ['Direct connectivity depends on browser support, firewall/NAT behaviour, and network conditions; some environments may need additional connectivity infrastructure.', 'Do not send sensitive files over an untrusted device or network without independently evaluating the security model.', 'The application should be tested on the actual device/browser pair before relying on it for a critical transfer.'],
     repo: 'https://github.com/abduIwahid/NearSend', demo: 'https://share-any-file.vercel.app', accent: 'orange'
   },
+
+  {
+    slug: 'predictly', name: 'Predictly', category: 'Applied AI', kind: 'Property intelligence · Web app',
+    summary: 'A real-estate valuation dashboard that combines market context with transparent, local image-quality signals.',
+    problem: 'Property estimates are easy to present as precise even when inputs are incomplete. Predictly separates its estimate from image-derived signals and makes the supporting context visible.',
+    role: 'Personal project; implementation and limitations are described in the public repository.', status: 'Real-Estate Valuation Web App', featured: true,
+    stack: ['Python', 'Flask', 'Pillow', 'JavaScript', 'Leaflet'],
+    highlights: ['Property estimates for Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan', 'Local image analysis for brightness, colour richness, contrast, and sharpness', 'PDF report, historical-trend views, map exploration, and mortgage estimate', 'Comparable listings and amenity adjustments are presented as contextual features, not independently verified market data'],
+    approach: [
+      { title: 'Capture the property context', body: 'The interface gathers location and property details to build a structured estimate request.' },
+      { title: 'Inspect image quality', body: 'Pillow-based image processing calculates visual properties such as brightness and sharpness. These are image signals, not a learned property-valuation model.' },
+      { title: 'Present a range of context', body: 'Maps, trend views, and a report help users inspect the estimate and its assumptions in one place.' }
+    ],
+    evidence: [
+      { label: 'Image analysis', value: 'Local processing', note: 'Pillow-based image features; no external vision API is required for this analysis.' },
+      { label: 'Coverage', value: '6 cities', note: 'Cities listed in the project README.' },
+      { label: 'Report', value: 'PDF export', note: 'The app includes a property report workflow.' }
+    ],
+    limitations: ['The visual features are not a trained computer-vision valuation model.', 'Comparable listings and market context may be illustrative or mocked; the estimate should not be treated as a certified appraisal.', 'Property prices change over time and require verified, current market data for real decisions.'],
+    repo: 'https://github.com/abduIwahid/Predictly', demo: 'https://predict-home.vercel.app', accent: 'paper'
+  },
+
+  {
+    slug: 'customer-churn-prediction', name: 'Customer Churn Prediction', category: 'Machine Learning', kind: 'Classification · Coursework',
+    summary: 'A supervised-learning study comparing classification approaches for identifying customers who may leave a service.',
+    problem: 'Retention teams need useful risk signals, but classifying churn requires more than selecting a model with a high headline accuracy. Precision, recall, F1, class balance, and the decision threshold all matter.',
+    role: 'Team coursework project; model experimentation and analysis are represented in the public repository.', status: 'Customer Churn Prediction', featured: true,
+    stack: ['Python', 'Pandas', 'NumPy', 'scikit‑learn', 'Matplotlib', 'Seaborn'],
+    highlights: ['Data cleaning and exploratory analysis', 'Compared Logistic Regression, Random Forest, and an MLP classifier', 'Explored clustering as a complementary unsupervised view of customer groups', 'Selected Logistic Regression for the reported baseline result'],
+    approach: [
+      { title: 'Understand the data', body: 'Inspect feature types, missingness, distributions, and the churn label before fitting models.' },
+      { title: 'Build baselines', body: 'Compare a linear model with tree-based and neural approaches to understand trade-offs in performance and interpretability.' },
+      { title: 'Evaluate the right things', body: 'Report accuracy alongside F1 and other class-sensitive metrics so the model is not judged on a single number.' },
+      { title: 'Keep the output actionable', body: 'The project is an educational prediction workflow; it does not claim to be a production retention platform.' }
+    ],
+    evidence: [
+      { label: 'Accuracy', value: '84%', note: 'Owner-confirmed CV figure; verify exact split and evaluation setup in the repository before direct comparisons.' },
+      { label: 'F1 score', value: '71%', note: 'Owner-confirmed CV figure; F1 depends on the positive class and decision threshold.' },
+      { label: 'Selected baseline', value: 'Logistic Regression', note: 'Reported as the selected model in the CV.' }
+    ],
+    limitations: ['The reported values need to be interpreted in the context of the data split and class distribution.', 'A coursework result is not evidence of production performance or causal drivers of churn.', 'Clustering is exploratory and should not be interpreted as ground-truth customer segments without validation.'],
+    repo: 'https://github.com/abduIwahid/Churnex', demo: 'https://churnex.vercel.app', accent: 'ink'
+  },
+
   {
     slug: 'smart-doctor-connect', name: 'Smart Doctor Connect', category: 'Applied AI', kind: 'Hackathon · Healthcare',
     summary: 'A healthcare-assistance concept developed for the Mind to Machine 2026 AI hackathon.',
@@ -158,6 +220,7 @@ export const projects: Project[] = [
     limitations: ['A hackathon prototype is not a clinically validated healthcare product.', 'Specific model, data, and safety claims should only be made after reviewing the implementation and event deliverables.'],
     repo: 'https://github.com/abduIwahid/Smart-Doctor-Connect', demo: 'https://smartdoctor-ai.vercel.app', accent: 'ink'
   },
+
   {
     slug: 'freelance-marketplace-database', name: 'Freelance Marketplace Database', category: 'Database Systems', kind: 'Relational database · Coursework',
     summary: 'A relational database design for a freelance marketplace, with normalized entities and SQL-side business logic.',
@@ -170,6 +233,7 @@ export const projects: Project[] = [
     limitations: ['This is a database coursework project rather than a deployed commercial marketplace.', 'Operational security, payment compliance, and production scale are outside the demonstrated scope.'],
     repo: 'https://github.com/abduIwahid/Freelance-MarketPlace-Management-System', accent: 'paper'
   },
+
   {
     slug: 'inventory-management-system', name: 'Inventory Management System', category: 'Web Engineering', kind: 'Java · Desktop application',
     summary: 'A Java Swing inventory-management interface for products, stock, sales, and suppliers.',
@@ -181,18 +245,6 @@ export const projects: Project[] = [
     evidence: [{ label: 'Interface', value: 'Java Swing', note: 'Desktop GUI project.' }],
     limitations: ['The MySQL script is separate and should not be assumed to be connected to the desktop application.', 'Production concerns such as multi-user concurrency, authorization, backups, and audit logs are not claimed.'],
     repo: 'https://github.com/abduIwahid/Inventory-Management-System', accent: 'ink'
-  },
-  {
-    slug: 'study-hub', name: 'Study Hub', category: 'Web Engineering', kind: 'FA24-BAI',
-    summary: 'A course-resource web app for organizing lecture notes, PDFs, CDFs, and lab manuals with search and study helpers.',
-    problem: 'Course materials can be scattered across multiple sources. Study Hub provides a single searchable place for students to find and revisit resources.',
-    role: 'Personal/academic project; included in the owner-provided CV.', status: 'All Course Materials are Available', featured: true,
-    stack: ['JavaScript', 'PWA', 'GitHub API', 'Gemini API'],
-    highlights: ['Resources organized across four courses', 'Search, type filters, favorites, and recently viewed items', 'PWA support and password-protected admin workflow', 'Optional AI-generated study summaries, quizzes, and viva questions'],
-    approach: [{ title: 'Organize course content', body: 'A searchable resource catalogue gives course material consistent metadata and a simpler discovery flow.' }, { title: 'Support revision', body: 'Study helpers can turn selected material into summaries and practice prompts; generated content should be checked against the source material.' }],
-    evidence: [{ label: 'Coverage', value: '4 courses', note: 'CV description of the current resource hub.' }],
-    limitations: ['AI-generated summaries or questions may contain errors and require review.', 'Resource availability depends on the configured content source and repository access.', 'Do not expose administrative credentials or private course materials in a public deployment.'],
-    repo: 'https://github.com/abduIwahid/fa24-bai', demo: 'https://fa24-bai.vercel.app', accent: 'paper'
   }
 ];
 

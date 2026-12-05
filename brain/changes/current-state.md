@@ -101,3 +101,6 @@ Portfolio source implementation created on 2026-10-14. Session 03 completed on 2
 
 ## 2026-11-24 — Lock file synced with package.json (session 29)
 - `package-lock.json` is back in sync with `package.json`: the missing `lenis` entry (^1.3.27 → locked 1.3.28) is restored, so `npm ci` works from a clean checkout again. `package.json` unchanged; no site code touched. Local `npm run build` passes (26/26 pages). Session: `brain/changes/sessions/2026-11-24-29-lockfile-sync.md`.
+
+## 2026-12-05 — HackSphere projects added; owner-priority order (session 30)
+- Portfolio now lists 12 projects. New: Apna Kiryana (HackSphere '26 Round 2 — WhatsApp ordering for a kiryana store; owner-reported result: placed 10th) and Relief Planner (HackSphere '26 Round 1 — 7th of 20+ teams, 88.5/100), both as full data-driven case studies. Order everywhere follows the owner's sequence: Apna Kiryana, Plan Banao, WhyRisk, DigitNet, Relief Planner, Study Hub, NearSend, Predictly, Customer Churn Prediction, Smart Doctor Connect, Freelance Marketplace Database, Inventory Management System. The home gallery shows seven panels (the previous five plus both new) and its default-open panel is now Apna Kiryana. Session: `brain/changes/sessions/2026-12-05-30-hacksphere-projects.md`.

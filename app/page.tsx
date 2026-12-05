@@ -9,7 +9,7 @@ import { PrinciplesStack } from '@/components/principles-stack';
 import { TextMarquee } from '@/components/text-marquee';
 import { heroCutout } from './hero-image';
 
-const HOME_PROJECT_SLUGS = ['planbanao', 'medisight-ai', 'digitnet', 'study-hub', 'nearsend'];
+const HOME_PROJECT_SLUGS = ['apna-kiryana', 'planbanao', 'medisight-ai', 'digitnet', 'relief-planner', 'study-hub', 'nearsend'];
 const homeProjects = HOME_PROJECT_SLUGS.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
 
 const PRINCIPLES = [

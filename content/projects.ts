@@ -9,6 +9,7 @@ export type Project = {
   problem: string;
   role: string;
   status: string;
+  tag?: string;
   featured: boolean;
   stack: string[];
   highlights: string[];
@@ -135,7 +136,7 @@ export const projects: Project[] = [
     slug: 'evently', name: 'Evently', category: 'Applied AI', kind: 'Product · Event photo delivery',
     summary: 'A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.',
     problem: 'A large event produces roughly 1,000 to 10,000 photos and 200 to 500 guests. Delivery today is one Drive or WhatsApp dump: every guest scrolls through everything, most find nothing, and many never look at all. The photographer gets no value back either: guests see the photos with no brand, no credit, and no path to book the studio for their own events, even though every guest is a future client.',
-    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Photographer side shipped; the face-indexing worker is the next phase.', featured: false,
+    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Photographer side shipped; the face-indexing worker is the next phase.', tag: 'In Progress', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'pgvector', 'face-api.js'],
     highlights: ['Guests need no account and no app: scan the venue QR, take one selfie, get a personal gallery', 'The guest selfie never leaves the phone as an image; only its 128-number face descriptor is sent, and guest descriptors are not stored after the search', 'Every guest gallery carries the photographer\'s brand and a WhatsApp booking button, so delivery doubles as marketing', 'Events expire on the retention the photographer chose (30, 60 or 90 days) and then purge photos and face data in full', 'Bulk gallery upload with on-device resizing, so uploads stay fast on venue connections'],
     approach: [
@@ -156,7 +157,7 @@ export const projects: Project[] = [
     slug: 'tabletap', name: 'TableTap', category: 'Web Engineering', kind: 'Product · Restaurant ordering',
     summary: 'A QR ordering system for restaurants. Every table gets its own QR code; guests open the menu on their phone, order without an app or account, call a waiter with one tap, and see the bill on the phone. The kitchen works from a live display (New, Cooking, Ready), and the owner runs tables, menu, stock and settings from one dashboard.',
     problem: 'Small and mid-size restaurants run on paper menus, shouted orders and a waiter bottleneck. Guests wait to order, wait to ask for the bill, and wait again to pay. Owners have no live view of orders, no stock visibility, and no systematic way to collect reviews.',
-    role: 'Designed and built end to end as a personal product (solo).', status: 'In development — Dec 2026. Owner side built; guest ordering is the next phase.', featured: false,
+    role: 'Designed and built end to end as a personal product (solo).', status: 'In development — Dec 2026. Owner side built; guest ordering is the next phase.', tag: 'In Progress', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     highlights: ['Per-table QR codes with printable tent cards; the guest session token is hashed server-side, so a photographed QR cannot expose the seated table\'s bill', 'Orders land as unconfirmed: the kitchen must confirm before anything is cooked, stocked out or billed, which closes the prank-order hole', 'Menu with categories, photos, availability and dish-level stock with low-stock thresholds; edits are live for guests with no publish step', 'Payment is the restaurant\'s own Raast, JazzCash or Easypaisa handle shown as a QR with the exact total, labelled honestly as the shop\'s payment ID rather than a gateway'],
     approach: [
@@ -176,7 +177,7 @@ export const projects: Project[] = [
     slug: 'face-attendance', name: 'Face Attendance', category: 'Applied AI', kind: 'Computer vision · Attendance',
     summary: 'A face-recognition attendance system for classrooms. A student registers with a live photo; to mark attendance they take a selfie on their phone, and the record is written only when the face matches the registered photo and live GPS is within the class radius set by the teacher. Proxy attendance fails by design.',
     problem: 'Roll calls eat class time, and paper or plain QR systems make proxy attendance trivial: a friend can sign or scan for someone who is not there. An attendance record is only worth anything if it proves the student was physically present.',
-    role: 'Designed and built end to end (solo).', status: 'Live — Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.', featured: false,
+    role: 'Designed and built end to end (solo).', status: 'Live — Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.', tag: 'Demo Paused', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'face-api.js', 'Geolocation API'],
     highlights: ['Two proofs for one record: a face match (128-dimension descriptors, euclidean threshold 0.6, decided on the server) and live GPS inside the teacher\'s class radius, 100 m by default', 'Exactly-one-face rule on both registration and verification selfies', 'One PRESENT per student per day, enforced by the database, not just the interface', 'Location is judged on an accuracy-aware effective distance, so indoor GPS drift does not fail students who are actually in the room', 'Teacher log with PRESENT and FAILED rows, date filters, student management with real deletion, and an Excel (.xlsx) export'],
     approach: [

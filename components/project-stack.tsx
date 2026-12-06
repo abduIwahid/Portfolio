@@ -127,7 +127,7 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
         >
           <article className={`stack-card project-${project.accent}`}>
             <div className="stack-card-text">
-              <p className="eyebrow stack-card-eyebrow">{project.kind}</p>
+              <p className="eyebrow stack-card-eyebrow">{project.kind}{project.tag && <span className="article-status" style={{ marginLeft: 10 }}>{project.tag}</span>}</p>
               <h2 className="stack-card-title">{project.name}</h2>
               <p className="stack-card-summary">{project.summary}</p>
               <div className="tag-row stack-card-tags">

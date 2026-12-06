@@ -73,6 +73,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               <h3>{project.name}</h3>
               <p>{project.summary}</p>
               <div className="tag-row pg-tags">
+                {project.tag && <span className="article-status">{project.tag}</span>}
                 {project.stack.slice(0, 4).map((tag) => (
                   <span className="tag" key={tag}>{tag}</span>
                 ))}

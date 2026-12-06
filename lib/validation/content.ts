@@ -10,6 +10,7 @@ export const projectSchema = z.object({
   problem: z.string().trim().min(20).max(1500),
   role: z.string().trim().min(5).max(500),
   status: z.string().trim().min(2).max(100),
+  tag: z.string().trim().min(2).max(30).optional(),
   featured: z.boolean(),
   stack: z.array(z.string().trim().min(1)).min(1).max(30),
   highlights: z.array(z.string().trim().min(5)).min(1).max(20),

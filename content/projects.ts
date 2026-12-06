@@ -136,7 +136,7 @@ export const projects: Project[] = [
     slug: 'evently', name: 'Evently', category: 'Applied AI', kind: 'Product · Event photo delivery',
     summary: 'A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.',
     problem: 'A large event produces roughly 1,000 to 10,000 photos and 200 to 500 guests. Delivery today is one Drive or WhatsApp dump: every guest scrolls through everything, most find nothing, and many never look at all. The photographer gets no value back either: guests see the photos with no brand, no credit, and no path to book the studio for their own events, even though every guest is a future client.',
-    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Photographer side shipped; the face-indexing worker is the next phase.', tag: 'In Progress', featured: false,
+    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Full demo live, including the indexing worker and guest selfie matching.', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'pgvector', 'face-api.js'],
     highlights: ['Guests need no account and no app: scan the venue QR, take one selfie, get a personal gallery', 'The guest selfie never leaves the phone as an image; only its 128-number face descriptor is sent, and guest descriptors are not stored after the search', 'Every guest gallery carries the photographer\'s brand and a WhatsApp booking button, so delivery doubles as marketing', 'Events expire on the retention the photographer chose (30, 60 or 90 days) and then purge photos and face data in full', 'Bulk gallery upload with on-device resizing, so uploads stay fast on venue connections'],
     approach: [
@@ -145,11 +145,11 @@ export const projects: Project[] = [
       { title: 'Precision over recall', body: 'The match threshold is tuned so a guest never receives someone else\'s photos. A missed photo is a retry; a wrong photo delivered is a privacy failure, so the tuning prefers missing.' }
     ],
     evidence: [
-      { label: 'Live product', value: 'evently-abdu1wahid.vercel.app', note: 'Photographer sign-up, brand settings, event creation with a printable QR standee, and bulk upload are live; guest matching opens with the indexing-worker phase.' },
+      { label: 'Live product', value: 'evently-abdu1wahid.vercel.app', note: 'Photographer sign-up, brand settings, event creation with a printable QR standee, and bulk upload are live, and guest selfie matching works end to end; a public demo event is open for guests to try.' },
       { label: 'Privacy', value: 'Selfie never stored', note: 'Only the 128-number descriptor leaves the guest phone, and it is not kept after the search completes.' },
       { label: 'Retention', value: '30/60/90-day expiry', note: 'Events purge their photos and face data automatically at the retention the photographer selected.' }
     ],
-    limitations: ['The face-indexing worker is the next phase and is not built yet, so uploaded photos currently wait in the indexing queue and the guest gallery opens with that phase.', 'Match quality depends on photo quality and group size; the threshold is a starting point (0.6) that gets tuned on a consented test set before any real event.', 'The source repository is private while the product is in development; the live site is the public evidence.'],
+    limitations: ['The indexing worker runs locally on demand rather than as a hosted always-on service, so a freshly uploaded gallery is indexed when the worker runs rather than the instant it uploads.', 'Match quality depends on photo quality and group size; the threshold is a starting point (0.6) that gets tuned on a consented test set before any real event.', 'The source repository is private while the product is in development; the live site is the public evidence.'],
     demo: 'https://evently-abdu1wahid.vercel.app', accent: 'ink'
   },
 

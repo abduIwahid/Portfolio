@@ -10,7 +10,9 @@
 
 ## Selected projects
 
-- MediSight AI: an explainable healthcare risk-modelling workflow with model evaluation, experiment tracking and a clinician-facing interface.
+- WhyRisk: a live explainable healthcare risk platform (LightGBM, SHAP explanations, MLflow tracking) — https://whyrisk.vercel.app
+- Apna Kiryana: a WhatsApp ordering system for a kiryana and wholesale store, built at COMBITS HackSphere '26 Round 2 — https://apna-kiryana.vercel.app
+- Evently: an event photo-delivery product; guests find the photos they appear in with one selfie — https://evently-abdu1wahid.vercel.app
 - Customer Churn Prediction: a supervised-learning study comparing classifiers for churn (84% accuracy, 71% F1).
 - Study Hub (FA24-BAI): a course-materials hub built and maintained for his whole university cohort — https://fa24-bai.vercel.app
 - Predictly: a Pakistani real-estate price prediction project.

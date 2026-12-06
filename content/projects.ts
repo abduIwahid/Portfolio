@@ -132,14 +132,76 @@ export const projects: Project[] = [
   },
 
   {
+    slug: 'evently', name: 'Evently', category: 'Applied AI', kind: 'Product · Event photo delivery',
+    summary: 'A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.',
+    problem: 'A large event produces roughly 1,000 to 10,000 photos and 200 to 500 guests. Delivery today is one Drive or WhatsApp dump: every guest scrolls through everything, most find nothing, and many never look at all. The photographer gets no value back either: guests see the photos with no brand, no credit, and no path to book the studio for their own events, even though every guest is a future client.',
+    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Photographer side shipped; the face-indexing worker is the next phase.', featured: false,
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'pgvector', 'face-api.js'],
+    highlights: ['Guests need no account and no app: scan the venue QR, take one selfie, get a personal gallery', 'The guest selfie never leaves the phone as an image; only its 128-number face descriptor is sent, and guest descriptors are not stored after the search', 'Every guest gallery carries the photographer\'s brand and a WhatsApp booking button, so delivery doubles as marketing', 'Events expire on the retention the photographer chose (30, 60 or 90 days) and then purge photos and face data in full', 'Bulk gallery upload with on-device resizing, so uploads stay fast on venue connections'],
+    approach: [
+      { title: 'Index once, at upload', body: 'When the photographer uploads a gallery, a worker detects every face in every photo and stores the descriptors in PostgreSQL with pgvector. The expensive work happens once, before any guest arrives.' },
+      { title: 'The selfie stays on the phone', body: 'The guest page computes the face descriptor in the browser with face-api.js. The photo itself is never uploaded and never stored; the server only compares numbers and returns the matching photos with short-lived signed links.' },
+      { title: 'Precision over recall', body: 'The match threshold is tuned so a guest never receives someone else\'s photos. A missed photo is a retry; a wrong photo delivered is a privacy failure, so the tuning prefers missing.' }
+    ],
+    evidence: [
+      { label: 'Live product', value: 'evently-abdu1wahid.vercel.app', note: 'Photographer sign-up, brand settings, event creation with a printable QR standee, and bulk upload are live; guest matching opens with the indexing-worker phase.' },
+      { label: 'Privacy', value: 'Selfie never stored', note: 'Only the 128-number descriptor leaves the guest phone, and it is not kept after the search completes.' },
+      { label: 'Retention', value: '30/60/90-day expiry', note: 'Events purge their photos and face data automatically at the retention the photographer selected.' }
+    ],
+    limitations: ['The face-indexing worker is the next phase and is not built yet, so uploaded photos currently wait in the indexing queue and the guest gallery opens with that phase.', 'Match quality depends on photo quality and group size; the threshold is a starting point (0.6) that gets tuned on a consented test set before any real event.', 'The source repository is private while the product is in development; the live site is the public evidence.'],
+    demo: 'https://evently-abdu1wahid.vercel.app', accent: 'ink'
+  },
+
+  {
+    slug: 'tabletap', name: 'TableTap', category: 'Web Engineering', kind: 'Product · Restaurant ordering',
+    summary: 'A QR ordering system for restaurants. Every table gets its own QR code; guests open the menu on their phone, order without an app or account, call a waiter with one tap, and see the bill on the phone. The kitchen works from a live display (New, Cooking, Ready), and the owner runs tables, menu, stock and settings from one dashboard.',
+    problem: 'Small and mid-size restaurants run on paper menus, shouted orders and a waiter bottleneck. Guests wait to order, wait to ask for the bill, and wait again to pay. Owners have no live view of orders, no stock visibility, and no systematic way to collect reviews.',
+    role: 'Designed and built end to end as a personal product (solo).', status: 'In development — Dec 2026. Owner side built; guest ordering is the next phase.', featured: false,
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
+    highlights: ['Per-table QR codes with printable tent cards; the guest session token is hashed server-side, so a photographed QR cannot expose the seated table\'s bill', 'Orders land as unconfirmed: the kitchen must confirm before anything is cooked, stocked out or billed, which closes the prank-order hole', 'Menu with categories, photos, availability and dish-level stock with low-stock thresholds; edits are live for guests with no publish step', 'Payment is the restaurant\'s own Raast, JazzCash or Easypaisa handle shown as a QR with the exact total, labelled honestly as the shop\'s payment ID rather than a gateway'],
+    approach: [
+      { title: 'Guests never get accounts', body: 'Scanning the table QR mints a short-lived, hashed session for that table only. Ordering, waiter calls, the bill and the review all happen inside that one phone page.' },
+      { title: 'The kitchen confirms first', body: 'A new order is a request, not a fact. Kitchen staff confirm it before it moves to Cooking and Ready, and only confirmed orders touch stock or the bill.' },
+      { title: 'Money is computed on the server', body: 'Prices, totals and stock changes are server-side and integer-PKR; the phone only displays them. The same stock discipline runs in the owner dashboard.' }
+    ],
+    evidence: [
+      { label: 'Phase 1', value: 'Owner side built', note: 'Owner auth, onboarding, settings (logo, address, WiFi, payment handle, review link), tables with QR tent cards, menu and stock management, and the dashboard home; production build and lint pass.' },
+      { label: 'Session security', value: 'Hashed table tokens', note: 'The QR carries an unguessable table slug; the session token itself is stored hashed, so a photo of the QR code cannot be replayed against another table.' }
+    ],
+    limitations: ['Not deployed yet: guest ordering, the kitchen display and WhatsApp alerts are later phases. Phase 1 is verified locally (build, lint, smoke tests), not in production.', 'There is no payment-gateway integration by design; online payment is the restaurant\'s own payment handle shown as a QR code.', 'The source repository is private while the product is in development.'],
+    accent: 'orange'
+  },
+
+  {
+    slug: 'face-attendance', name: 'Face Attendance', category: 'Applied AI', kind: 'Computer vision · Attendance',
+    summary: 'A face-recognition attendance system for classrooms. A student registers with a live photo; to mark attendance they take a selfie on their phone, and the record is written only when the face matches the registered photo and live GPS is within the class radius set by the teacher. Proxy attendance fails by design.',
+    problem: 'Roll calls eat class time, and paper or plain QR systems make proxy attendance trivial: a friend can sign or scan for someone who is not there. An attendance record is only worth anything if it proves the student was physically present.',
+    role: 'Designed and built end to end (solo).', status: 'Live — Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.', featured: false,
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'face-api.js', 'Geolocation API'],
+    highlights: ['Two proofs for one record: a face match (128-dimension descriptors, euclidean threshold 0.6, decided on the server) and live GPS inside the teacher\'s class radius, 100 m by default', 'Exactly-one-face rule on both registration and verification selfies', 'One PRESENT per student per day, enforced by the database, not just the interface', 'Location is judged on an accuracy-aware effective distance, so indoor GPS drift does not fail students who are actually in the room', 'Teacher log with PRESENT and FAILED rows, date filters, student management with real deletion, and an Excel (.xlsx) export'],
+    approach: [
+      { title: 'Descriptor on the phone, decision on the server', body: 'The browser computes the face descriptor with face-api.js; the server compares it against the registered descriptor and makes the match decision, so the threshold cannot be tampered with from the client.' },
+      { title: 'Location with its error bars', body: 'GPS is sampled several times and judged on effective distance (raw distance minus the reported accuracy), with a hard accuracy cap. A student inside the room with a drifting indoor fix still passes; a student outside does not.' },
+      { title: 'Consent and deletion are features', body: 'Consent is asked before the camera opens, registration photos sit in a private bucket, and a teacher can delete a student\'s record, photo and history completely.' }
+    ],
+    evidence: [
+      { label: 'Verified on device', value: 'PRESENT confirmed', note: 'End-to-end test on a real phone: registration, selfie match and GPS radius produced a PRESENT record after the accuracy-aware GPS fix.' },
+      { label: 'Tests', value: '35/35 checks', note: 'The build test suite passed at the Phase 3 close, covering registration, verification, the teacher log and exports.' },
+      { label: 'Export', value: 'Excel attendance log', note: 'Teachers filter the log by date and download it as an .xlsx file.' }
+    ],
+    limitations: ['No liveness check in v1: a photograph of a face may pass the match, which is documented here rather than hidden.', 'The demo database (Supabase free tier) is currently paused for inactivity, so sign-in and attendance writes are unavailable until it is restored; the site itself still loads.', 'Rate limits are in-memory per instance in v1, so they reset when the serverless instance does.'],
+    repo: 'https://github.com/abduIwahid/face-attendence', demo: 'https://face-attendance-ai.vercel.app', accent: 'paper'
+  },
+
+  {
     slug: 'study-hub', name: 'Study Hub', category: 'Web Engineering', kind: 'FA24-BAI',
     summary: 'A course-resource web app for organizing lecture notes, PDFs, CDFs, and lab manuals with search and study helpers.',
     problem: 'Course materials can be scattered across multiple sources. Study Hub provides a single searchable place for students to find and revisit resources.',
     role: 'Personal/academic project; included in the owner-provided CV.', status: 'All Course Materials are Available', featured: true,
     stack: ['JavaScript', 'PWA', 'GitHub API', 'Gemini API'],
-    highlights: ['Resources organized across four courses', 'Search, type filters, favorites, and recently viewed items', 'PWA support and password-protected admin workflow', 'Optional AI-generated study summaries, quizzes, and viva questions'],
+    highlights: ['Resources organized across six courses', 'Search, type filters, favorites, and recently viewed items', 'PWA support and password-protected admin workflow', 'Optional AI-generated study summaries, quizzes, and viva questions'],
     approach: [{ title: 'Organize course content', body: 'A searchable resource catalogue gives course material consistent metadata and a simpler discovery flow.' }, { title: 'Support revision', body: 'Study helpers can turn selected material into summaries and practice prompts; generated content should be checked against the source material.' }],
-    evidence: [{ label: 'Coverage', value: '4 courses', note: 'CV description of the current resource hub.' }],
+    evidence: [{ label: 'Coverage', value: '6 courses · 87 files', note: 'The full FA24-BAI fifth-semester course set, with AI summaries, quizzes and viva questions pre-generated for the files.' }],
     limitations: ['AI-generated summaries or questions may contain errors and require review.', 'Resource availability depends on the configured content source and repository access.', 'Do not expose administrative credentials or private course materials in a public deployment.'],
     repo: 'https://github.com/abduIwahid/fa24-bai', demo: 'https://fa24-bai.vercel.app', accent: 'paper'
   },
@@ -204,8 +266,9 @@ export const projects: Project[] = [
       { label: 'F1 score', value: '71%', note: 'Owner-confirmed CV figure; F1 depends on the positive class and decision threshold.' },
       { label: 'Selected baseline', value: 'Logistic Regression', note: 'Reported as the selected model in the CV.' }
     ],
-    limitations: ['The reported values need to be interpreted in the context of the data split and class distribution.', 'A coursework result is not evidence of production performance or causal drivers of churn.', 'Clustering is exploratory and should not be interpreted as ground-truth customer segments without validation.'],
-    repo: 'https://github.com/abduIwahid/Churnex', demo: 'https://churnex.vercel.app', accent: 'ink'
+    limitations: ['The reported values need to be interpreted in the context of the data split and class distribution.', 'A coursework result is not evidence of production performance or causal drivers of churn.', 'Clustering is exploratory and should not be interpreted as ground-truth customer segments without validation.',
+      'The earlier hosted demo is offline; the repository holds the full analysis and results.'],
+    repo: 'https://github.com/abduIwahid/Churnex', accent: 'ink'
   },
 
   {

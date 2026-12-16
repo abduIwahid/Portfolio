@@ -5,7 +5,7 @@ export const profile = {
   email: 'contact@abdulwahid.me', secondaryEmail: 'abdulwahid.connects@gmail.com',
   github: 'https://github.com/abduIwahid', linkedin: 'https://www.linkedin.com/in/abdu1wahid', kaggle: 'https://www.kaggle.com/abdulwahid1212', leetcode: 'https://leetcode.com/u/abdu1wahid/',
   instagram: 'https://www.instagram.com/xabdulwahid', medium: 'https://medium.com/@abdu1wahid', huggingface: 'https://huggingface.co/abdu1wahid',
-  cvSource: 'https://abdul-wahid-portfolio.vercel.app/CV.pdf', domain: 'https://abdulwahid.me',
+  cvSource: 'https://abdul-wahid-portfolio.vercel.app/CV.pdf', domain: 'https://www.abdulwahid.me',
   summary: 'Artificial Intelligence undergraduate focused on practical machine learning, model evaluation, explainability, and building useful software around data. I enjoy the part where an experiment becomes a system someone else can inspect and use. Alongside my studies I build products of my own: Evently, which finds event guests their photos from one selfie, and TableTap, a QR ordering system for restaurants.',
   focus: ['Machine learning & evaluation', 'Data science workflows', 'Explainable AI', 'Software for AI products'],
   educationHistory: [
@@ -18,7 +18,7 @@ export const profile = {
     { title: 'AI & Machine Learning Developer', issuer: 'Programming Hub', period: 'Feb – Apr 2026', verify: 'https://www.educative.io/verify-certificate/1SX3S0S4GG' }
   ],
   activities: [
-    { title: 'Team Lead, Team AXIONS — 7th of 20+ teams in Round 1 (88.5/100), 10th in Round 2', organization: 'COMBITS HackSphere \'26 · GDG On Campus CUI Attock', period: 'December 2026' },
+    { title: 'Team Lead, Team AXIONS: 7th of 20+ teams in Round 1 (88.5/100), 10th in Round 2', organization: 'COMBITS HackSphere \'26 · GDG On Campus CUI Attock', period: 'December 2026' },
     { title: 'Team Lead & Presenter, Team AXIONS', organization: 'MTM Hackathon \'26 (V2) · GDG On Campus CUI Wah', period: 'November 2026', proof: 'https://drive.google.com/file/d/1yhjiMAYIJWojUvCZs7UZu_GNtH4UBVXy/view?usp=share_link' },
     { title: 'Participant', organization: 'DeepBuild Hackathon · SoftTech · COMSATS Attock', period: 'October 2026' },
     { title: 'AI/ML Team Member', organization: 'Google Developer Groups on Campus · COMSATS Attock', period: '2026 – 2027' },

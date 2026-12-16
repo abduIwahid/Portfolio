@@ -7,7 +7,7 @@ import { Reveal } from '@/components/reveal';
 
 export const metadata: Metadata = {
   title: 'CV',
-  description: 'Curriculum vitae of Abdul Wahid, AI/ML Developer.',
+  description: 'CV of Abdul Wahid, AI/ML developer: Ezitech ML internship, explainable-AI and MLOps projects, BS Artificial Intelligence at COMSATS Attock.',
   alternates: { canonical: '/cv' },
 };
 
@@ -181,7 +181,7 @@ export default function CvPage() {
       </article></Reveal>
 
       <p className="cv-footnote">
-        This CV view mirrors the PDF version. For formal applications, use the PDF. <Link href="/contact">Contact me <ArrowUpRight size={12} style={{ verticalAlign: 'middle' }} /></Link>
+        This page is the readable version of my profile. For formal applications, use the PDF: it is the authoritative version. <Link href="/contact">Contact me <ArrowUpRight size={12} style={{ verticalAlign: 'middle' }} /></Link>
       </p>
     </div>
   </>;

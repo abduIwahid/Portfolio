@@ -58,7 +58,7 @@ const socialLinks = [
   {
     id: 'kaggle',
     label: 'Kaggle',
-    handle: 'abdulwahid',
+    handle: 'abdulwahid1212',
     description: 'Data science notebooks and competition entries.',
     href: profile.kaggle,
     icon: Code2,

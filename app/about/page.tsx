@@ -9,7 +9,7 @@ import { heroCutout } from '../hero-image';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Background, experience, education, and technical interests of Abdul Wahid.',
+  description: 'About Abdul Wahid: BS AI student at COMSATS Attock (CGPA 3.46), ML intern at Ezitech Institute, focused on explainable AI, model evaluation and MLOps.',
   alternates: { canonical: '/about' },
 };
 

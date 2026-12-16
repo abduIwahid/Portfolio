@@ -24,9 +24,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'apna-kiryana', name: 'Apna Kiryana', category: 'Applied AI', kind: 'Hackathon · Conversational commerce',
-    summary: 'A WhatsApp ordering system for a kiryana and wholesale store, built in one day at HackSphere \'26 Round 2. Customers order by WhatsApp text, voice note, or a photo of a handwritten list; the system reads the order, checks live stock, applies bulk pricing and credit limits, and replies on WhatsApp — while risky orders (500 kg of sugar, duplicates, large credit from a new number) are stopped and routed to the owner. The model only reads; every price and rule is computed in code.',
+    summary: 'A WhatsApp ordering system for a kiryana and wholesale store, built in one day at HackSphere \'26 Round 2. Customers order by WhatsApp text, voice note, or a photo of a handwritten list; the system reads the order, checks live stock, applies bulk pricing and credit limits, and replies on WhatsApp, while risky orders (500 kg of sugar, duplicates, large credit from a new number) are stopped and routed to the owner. The model only reads; every price and rule is computed in code.',
     problem: 'A kiryana and wholesale shop takes its orders on WhatsApp, in whatever form the customer finds easiest: a typed message, a voice note, or a photo of a handwritten list, in English, Roman Urdu or Urdu. Each order has to be read, matched to real stock, priced at the right bulk rate, and checked against the customer\'s credit before it is promised. A wrong guess on quantity or price is the shop\'s money, so the system is not allowed to guess at all.',
-    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 2, GDG On Campus CUI Attock — 5 Dec 2026. Placed 10th.', featured: true,
+    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 2, GDG On Campus CUI Attock, 5 Dec 2026. Placed 10th.', featured: true,
     stack: ['Python', 'Groq', 'Whisper', 'Next.js', 'Supabase', 'Green API'],
     highlights: ['WhatsApp orders accepted in three forms: typed text, voice notes transcribed with Whisper, and photos of handwritten lists read by a vision model', 'Local units understood: dedh is 1.5, a paao is 250 g, a darjan is 12; orders can be placed in English, Roman Urdu or Urdu', 'Live stock with exact-price substitutes: when the ordered milk was out of stock, the system offered the alternative and stated the exact Rs 20 saving', 'Risk rules in code: quantity sanity, duplicates within 2 minutes, a credit-limit gate that routes large credit from a new number to the owner, and complaints sent straight to the owner', 'Owner dashboard with a decision queue; a confirmed order can be edited by chat and reissued as invoice v2'],
     approach: [
@@ -46,15 +46,15 @@ export const projects: Project[] = [
 
   {
     slug: 'planbanao', name: 'Plan Banao', category: 'Applied AI', kind: 'Hackathon V2 · Agent system',
-    summary: 'An agent system built in one day at MTM Hackathon \'26 that reads a pack of scattered messages — emails, WhatsApp texts and notices in English and Roman Urdu — and produces a complete, validated plan for a 4-hour hackathon: venue, schedule, food, judging and budget. The language model only reads; every decision and figure is computed and checked in code.',
+    summary: 'An agent system built in one day at MTM Hackathon \'26 that reads a pack of scattered messages: emails, WhatsApp texts and notices in English and Roman Urdu, and produces a complete, validated plan for a 4-hour hackathon: venue, schedule, food, judging and budget. The language model only reads; every decision and figure is computed and checked in code.',
     problem: 'Event details arrive scattered across messages that contradict and update each other. A useful plan has to reconcile them, respect every hard constraint, and stay valid when a plausible-sounding message is wrong.',
-    role: 'Team lead and presenter, Team AXIONS (with Abdul Moiz and Jawad Hassan), GDG On Campus CUI Attock.', status: 'Built at MTM Hackathon \'26 (V2), GDG On Campus CUI Wah — 18 Nov 2026.', featured: true,
+    role: 'Team lead and presenter, Team AXIONS (with Abdul Moiz and Jawad Hassan), GDG On Campus CUI Attock.', status: 'Built at MTM Hackathon \'26 (V2), GDG On Campus CUI Wah, 18 Nov 2026.', featured: true,
     stack: ['Python', 'Groq', 'JavaScript', 'Vercel'],
-    highlights: ['One command runs the whole system: the model extracts structured facts, and all planning arithmetic is deterministic code', 'Six-check validator — budget, venue fit, food, judges, schedule, coverage; a message that would break a passing check is rejected with the reason printed', 'Transactional updates: a new message is merged into a copy of the fact base first and rolled back if the plan would become invalid', 'The same engine ported to a full web app: plan dashboard, what-if simulator, agent chat and clickable decision evidence'],
+    highlights: ['One command runs the whole system: the model extracts structured facts, and all planning arithmetic is deterministic code', 'Six-check validator: budget, venue fit, food, judges, schedule, coverage; a message that would break a passing check is rejected with the reason printed', 'Transactional updates: a new message is merged into a copy of the fact base first and rolled back if the plan would become invalid', 'The same engine ported to a full web app: plan dashboard, what-if simulator, agent chat and clickable decision evidence'],
     approach: [
       { title: 'The model reads', body: 'One extraction call turns raw message text into structured facts, each with its source message and date. A later message from the same sender supersedes the earlier one, and item names are matched flexibly so a correction replaces an entry instead of double-counting it.' },
       { title: 'The code decides', body: 'Teams, judges needed, people to feed, the cheapest venue that fits, the food tier, a schedule that sums exactly to the event length, and the full budget are computed in plain code, so every figure is exact and auditable.' },
-      { title: 'Checks guard the plan', body: 'Six validation checks run after every build. An update that breaks a previously passing check — or imposes a quantity below a hard requirement — is rejected, the plan stays valid, and the reason is printed in the trace.' }
+      { title: 'Checks guard the plan', body: 'Six validation checks run after every build. An update that breaks a previously passing check, or imposes a quantity below a hard requirement, is rejected, the plan stays valid, and the reason is printed in the trace.' }
     ],
     evidence: [
       { label: 'Sample pack result', value: 'Rs 547,400 of Rs 650,000', note: 'Plan produced from the brief\'s sample pack (177 people, Hall A); all six validation checks pass.' },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       { label: 'Tests', value: '23/23 offline checks', note: 'Regression suite runs against a stub model: sample pack, budget change, the same change twice, and the plausible-but-wrong message (rejected, plan unchanged).' },
       { label: 'Model', value: 'gpt-oss-20b via Groq', note: 'One small model for every call, as the brief\'s small-model bonus required.' }
     ],
-    limitations: ['On the unseen judging pack the venue check failed honestly (5 of 6): the step-free access requirement did not textually match the venue\'s ramp-access wording, so a cheaper non-compliant hall was selected and the validator flagged it.', 'The system plans one event shape — a single-day hackathon. It is a one-day hackathon build, not a general event-planning platform.'],
+    limitations: ['On the unseen judging pack the venue check failed honestly (5 of 6): the step-free access requirement did not textually match the venue\'s ramp-access wording, so a cheaper non-compliant hall was selected and the validator flagged it.', 'The system plans one event shape: a single-day hackathon. It is a one-day hackathon build, not a general event-planning platform.'],
     repo: 'https://github.com/abduIwahid/planbanao', demo: 'https://planbanao.vercel.app', accent: 'orange'
   },
 
@@ -91,15 +91,15 @@ export const projects: Project[] = [
 
   {
     slug: 'digitnet', name: 'DigitNet', category: 'Machine Learning', kind: 'Neural network \u00b7 From scratch',
-    summary: 'A neural network written entirely by hand in NumPy \u2014 no TensorFlow, no scikit-learn \u2014 that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.5% on MNIST, plus a \'not a digit\' class that rejects scribbles instead of guessing.',
-    problem: 'Digit recognition is usually taught as a library call, and a standard classifier answers everything: draw a meaningless scribble and it still names a digit, confidently. Both hide what a neural network actually is \u2014 and what it does not know.',
-    role: 'Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).', status: 'Programming for AI (AIC270) semester project, COMSATS Attock \u2014 live demo, Nov 2026.', featured: true,
+    summary: 'A neural network written entirely by hand in NumPy, no TensorFlow, no scikit-learn, that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.5% on MNIST, plus a \'not a digit\' class that rejects scribbles instead of guessing.',
+    problem: 'Digit recognition is usually taught as a library call, and a standard classifier answers everything: draw a meaningless scribble and it still names a digit, confidently. Both hide what a neural network actually is, and what it does not know.',
+    role: 'Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).', status: 'Programming for AI (AIC270) semester project, COMSATS Attock, live demo, Nov 2026.', featured: true,
     stack: ['Python', 'NumPy', 'JavaScript', 'MediaPipe Hands'],
-    highlights: ['Hand-written backpropagation, no ML libraries', '98.51% MNIST test accuracy', '\'Not a digit\' rejection class \u2014 95.8% of unseen junk drawings refused', 'Live neuron visualisation and webcam air-writing'],
+    highlights: ['Hand-written backpropagation, no ML libraries', '98.51% MNIST test accuracy', '\'Not a digit\' rejection class: 95.8% of unseen junk drawings refused', 'Live neuron visualisation and webcam air-writing'],
     approach: [
-      { title: 'No libraries, by hand', body: 'The forward pass, softmax cross-entropy loss and backpropagation are implemented directly in NumPy \u2014 matrix multiplies, He initialisation and mini-batch gradient descent \u2014 with nothing between the mathematics and the code.' },
+      { title: 'No libraries, by hand', body: 'The forward pass, softmax cross-entropy loss and backpropagation are implemented directly in NumPy: matrix multiplies, He initialisation and mini-batch gradient descent, with nothing between the mathematics and the code.' },
       { title: 'Taught the way MNIST was made', body: 'Every drawing is preprocessed exactly like the dataset: cropped to its bounding box, fitted into a 20\u00d720 box and centred by mass. Training on shifted and rotated copies lifted accuracy on simulated hand-drawn digits from 66% to 98.7%.' },
-      { title: 'Allowed to say no', body: 'An eleventh output class is trained on tens of thousands of synthetic non-digit drawings \u2014 random strokes, shapes and half-erased digits \u2014 so the network can answer "not a digit" instead of forcing a guess, and the demo refuses any answer below 80% confidence.' }
+      { title: 'Allowed to say no', body: 'An eleventh output class is trained on tens of thousands of synthetic non-digit drawings: random strokes, shapes and half-erased digits, so the network can answer "not a digit" instead of forcing a guess, and the demo refuses any answer below 80% confidence.' }
     ],
     evidence: [
       { label: 'Test accuracy', value: '98.51% on MNIST', note: '9,851 of the 10,000 held-out test digits classified correctly; best digit 1 at 99.65%, hardest digit 5 at 97.76%.' },
@@ -107,14 +107,14 @@ export const projects: Project[] = [
       { label: 'Parameters', value: '109,451', note: '784 \u2192 128 \u2192 64 \u2192 11 fully connected network; the same trained weights run in Python and in the browser demo.' },
       { label: 'Training set', value: '189,000 images', note: '165,000 augmented digit images plus 24,000 synthetic non-digit drawings, trained for 12 epochs of mini-batch SGD.' }
     ],
-    limitations: ['Digits only: the network reads 0\u20139. Letters (EMNIST) are a documented extension, not part of this build.', 'Softmax confidence is not certainty \u2014 a small share of unusual scribbles still passes the rejection class and the confidence gate, which is why the demo always shows the full probability bars instead of hiding them.'],
+    limitations: ['Digits only: the network reads 0\u20139. Letters (EMNIST) are a documented extension, not part of this build.', 'Softmax confidence is not certainty: a small share of unusual scribbles still passes the rejection class and the confidence gate, which is why the demo always shows the full probability bars instead of hiding them.'],
     repo: 'https://github.com/abduIwahid/handwritten-digit-recognition', demo: 'https://drawdigits.vercel.app', accent: 'ink'
   },
   {
     slug: 'relief-planner', name: 'Relief Planner', category: 'Applied AI', kind: 'Hackathon · Optimization',
-    summary: 'A relief-distribution planner built in one day at HackSphere \'26 Round 1 — placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation\'s constraints from the brief; the plan itself — trucks, routes, warehouse allocation — is computed entirely in deterministic Python and passes eight self-checks before it is shown.',
+    summary: 'A relief-distribution planner built in one day at HackSphere \'26 Round 1, placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation\'s constraints from the brief; the plan itself, trucks, routes and warehouse allocation, is computed entirely in deterministic Python and passes eight self-checks before it is shown.',
     problem: 'A relief operation is briefed in prose: how many people, which warehouses, how many trucks, what each area needs. Turning that into a distribution plan by hand is slow arithmetic under pressure, and a plausible-sounding plan can still break a hard limit. The planner has to respect every constraint in the brief and show that it did.',
-    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 1, CUI Attock — 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).', featured: true,
+    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 1, CUI Attock, 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).', featured: true,
     stack: ['Python', 'Groq'],
     highlights: ['One command runs the whole system: python relief-system/run.py takes a brief file and produces the plan', 'Python standard library only; the model reads the brief in JSON mode and every figure in the plan is computed in code', 'Eight self-checks run on every plan before it is shown', 'Placed 7th of 20+ teams with 88.5/100 and qualified for Round 2'],
     approach: [
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     slug: 'evently', name: 'Evently', category: 'Applied AI', kind: 'Product · Event photo delivery',
     summary: 'A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.',
     problem: 'A large event produces roughly 1,000 to 10,000 photos and 200 to 500 guests. Delivery today is one Drive or WhatsApp dump: every guest scrolls through everything, most find nothing, and many never look at all. The photographer gets no value back either: guests see the photos with no brand, no credit, and no path to book the studio for their own events, even though every guest is a future client.',
-    role: 'Designed and built end to end as a personal product (solo).', status: 'Live — Dec 2026. Full demo live, including the indexing worker and guest selfie matching.', featured: false,
+    role: 'Designed and built end to end as a personal product (solo).', status: 'Live, Dec 2026. Full demo live, including the indexing worker and guest selfie matching.', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'pgvector', 'face-api.js'],
     highlights: ['Guests need no account and no app: scan the venue QR, take one selfie, get a personal gallery', 'The guest selfie never leaves the phone as an image; only its 128-number face descriptor is sent, and guest descriptors are not stored after the search', 'Every guest gallery carries the photographer\'s brand and a WhatsApp booking button, so delivery doubles as marketing', 'Events expire on the retention the photographer chose (30, 60 or 90 days) and then purge photos and face data in full', 'Bulk gallery upload with on-device resizing, so uploads stay fast on venue connections'],
     approach: [
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     slug: 'tabletap', name: 'TableTap', category: 'Web Engineering', kind: 'Product · Restaurant ordering',
     summary: 'A QR ordering system for restaurants. Every table gets its own QR code; guests open the menu on their phone, order without an app or account, call a waiter with one tap, and see the bill on the phone. The kitchen works from a live display (New, Cooking, Ready), and the owner runs tables, menu, stock and settings from one dashboard.',
     problem: 'Small and mid-size restaurants run on paper menus, shouted orders and a waiter bottleneck. Guests wait to order, wait to ask for the bill, and wait again to pay. Owners have no live view of orders, no stock visibility, and no systematic way to collect reviews.',
-    role: 'Designed and built end to end as a personal product (solo).', status: 'In development — Dec 2026. Owner side built; guest ordering is the next phase.', tag: 'In Progress', featured: false,
+    role: 'Designed and built end to end as a personal product (solo).', status: 'In development, Dec 2026. Owner side built; guest ordering is the next phase.', tag: 'In Progress', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     highlights: ['Per-table QR codes with printable tent cards; the guest session token is hashed server-side, so a photographed QR cannot expose the seated table\'s bill', 'Orders land as unconfirmed: the kitchen must confirm before anything is cooked, stocked out or billed, which closes the prank-order hole', 'Menu with categories, photos, availability and dish-level stock with low-stock thresholds; edits are live for guests with no publish step', 'Payment is the restaurant\'s own Raast, JazzCash or Easypaisa handle shown as a QR with the exact total, labelled honestly as the shop\'s payment ID rather than a gateway'],
     approach: [
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     slug: 'face-attendance', name: 'Face Attendance', category: 'Applied AI', kind: 'Computer vision · Attendance',
     summary: 'A face-recognition attendance system for classrooms. A student registers with a live photo; to mark attendance they take a selfie on their phone, and the record is written only when the face matches the registered photo and live GPS is within the class radius set by the teacher. Proxy attendance fails by design.',
     problem: 'Roll calls eat class time, and paper or plain QR systems make proxy attendance trivial: a friend can sign or scan for someone who is not there. An attendance record is only worth anything if it proves the student was physically present.',
-    role: 'Designed and built end to end (solo).', status: 'Live — Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.', tag: 'Demo Paused', featured: false,
+    role: 'Designed and built end to end (solo).', status: 'Live, Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.', tag: 'Demo Paused', featured: false,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'face-api.js', 'Geolocation API'],
     highlights: ['Two proofs for one record: a face match (128-dimension descriptors, euclidean threshold 0.6, decided on the server) and live GPS inside the teacher\'s class radius, 100 m by default', 'Exactly-one-face rule on both registration and verification selfies', 'One PRESENT per student per day, enforced by the database, not just the interface', 'Location is judged on an accuracy-aware effective distance, so indoor GPS drift does not fail students who are actually in the room', 'Teacher log with PRESENT and FAILED rows, date filters, student management with real deletion, and an Excel (.xlsx) export'],
     approach: [
@@ -196,13 +196,13 @@ export const projects: Project[] = [
 
   {
     slug: 'study-hub', name: 'Study Hub', category: 'Web Engineering', kind: 'FA24-BAI',
-    summary: 'A course-resource web app for organizing lecture notes, PDFs, CDFs, and lab manuals with search and study helpers.',
+    summary: 'The course-resource platform for my whole BS AI cohort: 93 files across 6 courses with search, filters, PWA support and AI-generated summaries, quizzes and viva questions for every document.',
     problem: 'Course materials can be scattered across multiple sources. Study Hub provides a single searchable place for students to find and revisit resources.',
     role: 'Personal/academic project; included in the owner-provided CV.', status: 'All Course Materials are Available', featured: true,
     stack: ['JavaScript', 'PWA', 'GitHub API', 'Gemini API'],
     highlights: ['Resources organized across six courses', 'Search, type filters, favorites, and recently viewed items', 'PWA support and password-protected admin workflow', 'Optional AI-generated study summaries, quizzes, and viva questions'],
     approach: [{ title: 'Organize course content', body: 'A searchable resource catalogue gives course material consistent metadata and a simpler discovery flow.' }, { title: 'Support revision', body: 'Study helpers can turn selected material into summaries and practice prompts; generated content should be checked against the source material.' }],
-    evidence: [{ label: 'Coverage', value: '6 courses · 87 files', note: 'The full FA24-BAI fifth-semester course set, with AI summaries, quizzes and viva questions pre-generated for the files.' }],
+    evidence: [{ label: 'Coverage', value: '6 courses · 93 files', note: 'The full FA24-BAI fifth-semester course set, with AI summaries, quizzes and viva questions pre-generated for the files.' }],
     limitations: ['AI-generated summaries or questions may contain errors and require review.', 'Resource availability depends on the configured content source and repository access.', 'Do not expose administrative credentials or private course materials in a public deployment.'],
     repo: 'https://github.com/abduIwahid/fa24-bai', demo: 'https://fa24-bai.vercel.app', accent: 'paper'
   },

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Github } from 'lucide-react';
 import type { Project } from '@/content/projects';
-import { shotUrl } from './project-shot';
+import { shotFallback, shotSrcSet, shotUrl } from './project-shot';
 
 /**
  * /projects — scroll-driven horizontal showcase (owner-approved design,
@@ -74,12 +74,19 @@ export function ProjectHScroll({ projects }: { projects: Project[] }) {
                   rel="noreferrer"
                   aria-label={`Open the live site of ${project.name}`}
                 >
-                  <img src={shotUrl(project.demo, 1240)} alt={`Live screenshot of ${project.name}`} loading="lazy" />
+                  <img
+                    src={shotUrl(project.demo, 1240)}
+                    srcSet={shotSrcSet(project.demo)}
+                    sizes="(max-width: 605px) 86vw, 520px"
+                    alt={`Live screenshot of ${project.name}`}
+                    loading="lazy"
+                    onError={shotFallback(project.demo)}
+                  />
                 </a>
               ) : (
                 <div className="hs-shot hs-noshot">
                   <span>{project.name}</span>
-                  <small>Repository only — no live demo</small>
+                  <small>Repository only, no live demo</small>
                 </div>
               )}
               <h2 className="hs-name">{project.name}</h2>

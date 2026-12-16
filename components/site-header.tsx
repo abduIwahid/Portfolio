@@ -160,7 +160,7 @@ export function SiteHeader() {
               ))}
             </nav>
           </div>
-          <Link href="/" className="header-brand" aria-label="Abdul Wahid — home" onClick={() => setOpen(false)}>
+          <Link href="/" className="header-brand" aria-label="Abdul Wahid, home" onClick={() => setOpen(false)}>
             <LogoMark height={24} className="header-mark" />
           </Link>
           <div className="header-actions">

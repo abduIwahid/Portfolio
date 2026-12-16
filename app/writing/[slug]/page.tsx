@@ -6,7 +6,7 @@ import { articles, getArticle } from '@/content/articles';
 import { getProject } from '@/content/projects';
 import { MetricPlayground } from '@/components/metric-playground';
 export function generateStaticParams() { return articles.map((article) => ({ slug: article.slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const article = getArticle(slug); return article ? { title: article.title, description: article.deck, alternates: { canonical: `/writing/${article.slug}` }, openGraph: { title: article.title, description: article.deck, type: 'article' } } : { title: 'Article not found' }; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const article = getArticle(slug); return article ? { title: article.title, description: article.deck, alternates: { canonical: `/writing/${article.slug}` }, openGraph: { title: article.title, description: article.deck, type: 'article', url: `/writing/${article.slug}`, siteName: 'Abdul Wahid', images: [{ url: 'https://www.abdulwahid.me/og-card.png', width: 2400, height: 1260, alt: 'Abdul Wahid · AI/ML Developer' }] }, twitter: { card: 'summary_large_image', title: article.title, description: article.deck, images: ['https://www.abdulwahid.me/og-card.png'] } } : { title: 'Article not found' }; }
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const article = getArticle(slug); if (!article) notFound();
   const related = article.projectSlugs.map((projectSlug) => getProject(projectSlug)).filter((project) => project !== undefined);

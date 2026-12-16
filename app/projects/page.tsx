@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ProjectHScroll } from '@/components/project-hscroll';
 import { projects } from '@/content/projects';
-export const metadata: Metadata = { title: 'Projects', description: 'Explore AI/ML projects, engineering work, and evidence-based technical case studies by Abdul Wahid.', alternates: { canonical: '/projects' } };
+export const metadata: Metadata = { title: 'Projects', description: 'AI/ML case studies by Abdul Wahid: WhyRisk, Apna Kiryana, DigitNet, Study Hub and more, each with problem, approach, verified evidence and stated limits.', alternates: { canonical: '/projects' } };
 const LEAD_SLUGS = ['apna-kiryana', 'planbanao', 'medisight-ai', 'digitnet', 'relief-planner'];
 const orderedProjects = [
   ...LEAD_SLUGS.map((slug) => projects.find((project) => project.slug === slug)!),

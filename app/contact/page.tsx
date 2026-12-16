@@ -3,11 +3,11 @@ import { ArrowUpRight, Github, Linkedin, MapPin } from 'lucide-react';
 import { ContactForm } from '@/components/contact-form';
 import { Reveal } from '@/components/reveal';
 import { profile } from '@/content/profile';
-export const metadata: Metadata = { title: 'Contact', description: 'Contact Abdul Wahid about AI/ML roles, research opportunities, and collaboration.', alternates: { canonical: '/contact' } };
+export const metadata: Metadata = { title: 'Contact', description: 'Contact Abdul Wahid about Summer 2027 ML internship opportunities, research collaboration, or AI/ML project work. Based in Attock, Pakistan.', alternates: { canonical: '/contact' } };
 const formEnabled = Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_FROM_EMAIL || process.env.CONTACT_FORM_EMAIL) && process.env.CONTACT_TO_EMAIL);
 export default function ContactPage() {
   return <>
-    <section className="page-hero"><div className="container page-heading"><p className="eyebrow">Contact</p><h1>Let&apos;s talk about<br />work that matters.</h1><p>For AI/ML opportunities, research collaboration, project feedback, or a thoughtful technical conversation.</p></div></section>
+    <section className="page-hero"><div className="container page-heading"><p className="eyebrow">Contact</p><h1>Let&apos;s talk about<br />work that matters.</h1><p>For Summer 2027 ML internship opportunities, research collaboration, project feedback, or a thoughtful technical conversation: the form below is the fastest way to reach me.</p></div></section>
     <section className="section"><div className="container contact-grid">
       <Reveal><div className="contact-main">
         <p className="eyebrow">Send a message</p>

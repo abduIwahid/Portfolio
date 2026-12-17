@@ -30,7 +30,8 @@ export const articleSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   readTime: z.string().regex(/^\d+ min read$/),
   status: z.enum(['Published', 'Draft']),
+  authors: z.string().trim().min(3).max(240).optional(),
   projectSlugs: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)),
-  sections: z.array(z.object({ heading: z.string().trim().min(3), paragraphs: z.array(z.string().trim().min(20)).min(1), bullets: z.array(z.string().trim().min(5)).optional() })).min(1),
+  sections: z.array(z.object({ heading: z.string().trim().min(3), byline: z.string().trim().min(3).max(120).optional(), paragraphs: z.array(z.string().trim().min(20)).min(1), bullets: z.array(z.string().trim().min(5)).optional(), code: z.string().trim().min(10).optional(), figures: z.array(z.object({ src: z.string().regex(/^\/[a-z0-9\/_.-]+$/), alt: z.string().trim().min(10), caption: z.string().trim().min(20) }).strict()).optional() }).strict()).min(1),
   references: z.array(z.object({ label: z.string().trim().min(3), href: httpsUrl })).min(1)
 }).strict();

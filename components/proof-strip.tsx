@@ -10,7 +10,7 @@ import { ArrowUpRight } from 'lucide-react';
  */
 const PROOF = [
   {
-    value: '98.51%',
+    value: '98.97%',
     name: 'DigitNet',
     detail: <>test <span className="accent-serif">accuracy</span> on MNIST, network written by hand in NumPy</>,
     href: '/projects/digitnet',

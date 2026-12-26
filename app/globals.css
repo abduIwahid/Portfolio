@@ -5680,9 +5680,10 @@ html.custom-cursor-on [data-cursor="native"] * {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--foreground) 3.5%, var(--surface)));
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent), 0 18px 38px -12px color-mix(in srgb, var(--foreground) 20%, transparent), inset 0 1px 0 color-mix(in srgb, var(--background) 60%, transparent);
-  transform-origin: center top;
+  /* Flat, no floating depth (owner, 2026-12-26): solid surface, no
+     shadow, no gradient. The stacking itself stays. */
+  background: var(--surface);
+  box-shadow: none;
   min-width: 0;
 }
 
@@ -6077,9 +6078,10 @@ html.custom-cursor-on [data-cursor="native"] * {
   padding: clamp(30px, 4vw, 48px) clamp(22px, 5vw, 64px);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--foreground) 3.5%, var(--surface)));
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent), 0 18px 38px -12px color-mix(in srgb, var(--foreground) 20%, transparent), inset 0 1px 0 color-mix(in srgb, var(--background) 60%, transparent);
-  transform-origin: center top;
+  /* Flat, no floating depth (owner, 2026-12-26): solid surface, no
+     shadow, no gradient. The stacking itself stays. */
+  background: var(--surface);
+  box-shadow: none;
   min-width: 0;
 }
 

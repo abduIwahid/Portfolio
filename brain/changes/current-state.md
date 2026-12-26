@@ -125,3 +125,6 @@ Portfolio source implementation created on 2026-10-14. Session 03 completed on 2
 
 ## 2026-12-26 — Mobile alignment fixes (session 37)
 - /projects panels now align across all 15 projects; the phone hero (Home + About) has a larger headline and smaller portrait with the dead space removed. Session: `brain/changes/sessions/2026-12-26-37-mobile-alignment.md`.
+
+## 2026-12-26 — Principles cards flattened (session 38)
+- The three Working principles cards stack flat on scroll (sticky shells, peek strips) with no shadow/gradient/scale/dim depth effects. Session: `brain/changes/sessions/2026-12-26-38-principles-flat.md`.

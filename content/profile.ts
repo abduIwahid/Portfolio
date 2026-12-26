@@ -18,6 +18,7 @@ export const profile = {
     { title: 'AI & Machine Learning Developer', issuer: 'Programming Hub', period: 'Feb – Apr 2026', verify: 'https://www.educative.io/verify-certificate/1SX3S0S4GG' }
   ],
   activities: [
+    { title: 'Participant — Cloud DevFest 2026', organization: 'Google Developer Group Cloud · Islamabad, Pakistan', period: 'December 2026' },
     { title: 'Team Lead, Team AXIONS: 7th of 20+ teams in Round 1 (88.5/100), 10th in Round 2', organization: 'COMBITS HackSphere \'26 · GDG On Campus CUI Attock', period: 'December 2026' },
     { title: 'Team Lead & Presenter, Team AXIONS', organization: 'MTM Hackathon \'26 (V2) · GDG On Campus CUI Wah', period: 'November 2026', proof: 'https://drive.google.com/file/d/1yhjiMAYIJWojUvCZs7UZu_GNtH4UBVXy/view?usp=share_link' },
     { title: 'Participant', organization: 'DeepBuild Hackathon · SoftTech · COMSATS Attock', period: 'October 2026' },

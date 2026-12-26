@@ -116,3 +116,6 @@ Portfolio source implementation created on 2026-10-14. Session 03 completed on 2
 
 ## 2026-12-06 — Status tags (session 34)
 - Projects that are not completely live now carry a visible tag from a new optional `tag` field in `content/projects.ts` (validated by the strict Zod schema): Evently and TableTap read "In Progress", Face Attendance reads "Demo Paused". The badge uses the existing `.article-status` chip treatment and shows on /projects stack cards, home gallery panels, and case-study meta rows. The other twelve projects were audited (every demo and repo URL returns 200) and carry no tag: nine are fully live; Customer Churn Prediction, Freelance Marketplace Database and Inventory Management System are completed work with no demo by design. Session: `brain/changes/sessions/2026-12-06-34-status-tags.md`.
+
+## 2026-12-26 — CV updated with Cloud DevFest 2026 (session 35)
+- The downloadable CV and the /cv page both carry Cloud DevFest 2026 (Participant, December 2026, Google Developer Group Cloud · Islamabad, Pakistan) at the top of the activities list; /cv Activities now matches the PDF's Extracurricular Activities including COMBITS HackSphere '26, and About Community shows the same DevFest entry. Session: `brain/changes/sessions/2026-12-26-35-cv-devfest.md`.

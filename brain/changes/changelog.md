@@ -197,3 +197,7 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — Session 50: About landing V4 dossier
 
 - **Change:** About landing replaced with Wadi's picked V4 dossier preview — mono file bar, dashed portrait frame "SUBJECT AW—024", numbered fact rows 01–04, mono buttons/socials; rest of About page intact → **Reason:** owner picked design 4 of 4 previews → **Affected Area:** `app/about/page.tsx`, `app/globals.css` → **Evidence:** build pass, headless dark 1440+414 + light 1440, overflow 0, page errors 0, screenshots v22-*.png → **Status:** Verified locally, push pending.
+
+## 2026-12-26 — Session 51: 404 centred + About V4 fill
+
+- **Change:** 404 content centred (scoped `.nf-hero` rules, footer untouched); About V4 heading fills copy column, summary two-column full measure, portrait stretches to copy height → **Reason:** owner orders (404 details centre; circled About area empty right) → **Affected Area:** `app/globals.css` → **Evidence:** build pass, headless dark 1440+414 centres exact, overflow 0, page errors 0, screenshots v23-*.png → **Status:** Verified locally, push pending.

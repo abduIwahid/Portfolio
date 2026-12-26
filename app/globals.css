@@ -7572,3 +7572,28 @@ html.custom-cursor-on [data-cursor="native"] * {
   .ab-rows > div { grid-template-columns:92px 1fr auto; gap:.75rem; }
   .ab-rows dd { font-size:.9375rem; }
 }
+
+/* ===== 404 centred (2026-12-26, Wadi: details centre, footer untouched) =====
+   The full-width pass left-aligned every .page-heading; the 404 keeps
+   its centred composition. Scoped to .nf-hero only — footer and all
+   other page headings unchanged. */
+.nf-hero .page-heading { margin-inline: auto; text-align: center; }
+.nf-hero .page-heading > p { margin-inline: auto; }
+.nf-hero .page-heading .hero-actions { justify-content: center; }
+
+/* ===== About V4 fill (2026-12-26, Wadi: circled area empty right) =====
+   Heading fills the copy column, summary runs two columns across it,
+   portrait stretches to the copy height so both columns end together. */
+.ab-dossier .ab-grid { align-items: stretch; }
+.ab-dossier .ab-portrait { display: flex; flex-direction: column; margin: 0; }
+.ab-dossier .ab-portrait img { flex: 1; height: auto; min-height: 430px; object-fit: contain; object-position: bottom; }
+.ab-dossier .ab-copy { display: flex; flex-direction: column; }
+.ab-dossier .ab-heading { font-size: clamp(3rem, 6.4vw, 6.75rem); line-height: .98; letter-spacing: .005em; }
+.ab-dossier .ab-summary { max-width: none; margin-top: 1.75rem; font-size: 1.0625rem; line-height: 1.75; columns: 2; column-gap: 2.75rem; }
+.ab-dossier .ab-rows { margin-top: 2rem; }
+.ab-rows > div { padding-block: 1.125rem; }
+.ab-dossier .ab-actions { margin-top: auto; padding-top: 2rem; }
+@media (max-width: 900px) {
+  .ab-dossier .ab-summary { columns: 1; }
+  .ab-dossier .ab-portrait img { min-height: 360px; }
+}

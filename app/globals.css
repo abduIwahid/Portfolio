@@ -7317,3 +7317,138 @@ html.custom-cursor-on [data-cursor="native"] * {
 .wp-principle h3 { margin: 1.3125rem 0 0; font-size: 1.25rem; font-weight: 600;
   line-height: 1.25; color: var(--foreground); }
 .wp-principle p { margin: .75rem 0 0; font-size: 1rem; line-height: 1.625; color: var(--muted); }
+
+/* ===== Full-width sweep: test gutter system (2026-12-26) =====
+   Test sections span edge-to-edge with only --gutter (2.5rem at its
+   scaled root = ~30px @1440, ~38px @1920) and no content cap, so
+   zoom-out keeps spreading. Main had a 120rem cap (narrow centre
+   band past ~2000px) plus 80rem inner caps on statement/principles
+   and centre-aligned headings. This block removes the caps and
+   left-aligns headings like test; readability caps stay on
+   paragraphs/prose only. */
+:root { --gutter: clamp(16px, 2.1vw, 48px); }
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+.header-bar { padding-inline: var(--gutter); }
+
+/* Statement + principles: gutter padding, no 80rem inner cap.
+   Passage keeps a readability measure, left-aligned like test. */
+.st-statement, .wp-principles { padding-inline: var(--gutter); }
+.st-inner, .wp-inner { max-width: none; margin-inline: 0; }
+.st-passage { max-width: 26ch; }
+
+/* Section headings: left title, intro note right (test sec-head),
+   replacing the centre-alignment pass on home/inner sections. */
+.section-heading {
+  flex-direction: row;
+  align-items: end;
+  justify-content: space-between;
+  text-align: left;
+}
+.section-heading .eyebrow { justify-content: flex-start; margin-inline: 0; }
+.section-heading p { max-width: 420px; }
+@media (max-width: 700px) {
+  .section-heading { display: block; }
+  .section-heading p { max-width: 100%; }
+}
+
+/* Writing rows span gutter-to-gutter (drop negative hover margin). */
+.writing-row { margin-inline: 0; padding-inline: 12px; }
+.writing-list, .stats-strip { width: 100%; }
+.fine-print { text-align: left; }
+
+/* About block: left-aligned like test about (heading/copy left,
+   actions + socials left), copy keeps a reading measure. */
+.home-about-block .hero-stage { text-align: left; }
+.home-about-block .eyebrow { justify-content: flex-start !important; }
+.home-about-block .hero-copy-center {
+  max-width: 68ch;
+  margin-inline: 0;
+  text-align: left;
+}
+.home-about-block .hero-actions-center,
+.home-about-block .hero-socials-center { justify-content: flex-start; }
+
+/* Closing CTA: left copy, actions right, full gutter width. */
+.closing-cta {
+  flex-direction: row;
+  align-items: end;
+  justify-content: space-between;
+  text-align: left;
+}
+.closing-cta .eyebrow { justify-content: flex-start; }
+.closing-cta > div:first-child > p:last-child { max-width: 56ch; }
+.closing-actions { justify-content: flex-end; }
+@media (max-width: 700px) {
+  .closing-cta { display: block; }
+  .closing-actions { justify-content: flex-start; }
+}
+
+/* Footer: CTA/meta rows on the gutter (via .container), wordmark
+   truly full width — no 240px font cap at zoom-out. */
+.footer-wordmark {
+  padding-inline: var(--gutter);
+  font-size: clamp(64px, 15.5vw, 420px);
+}
+
+/* Inner pages: same gutter container; page/case/article headings
+   left-aligned like test page-hero. Prose columns keep their caps. */
+.page-heading { margin-inline: 0; text-align: left; }
+.page-heading .eyebrow { justify-content: flex-start; }
+.page-heading > p { margin-inline: 0; }
+.page-heading .hero-actions { justify-content: flex-start; }
+.case-hero, .article-header { text-align: left; }
+.case-hero .eyebrow, .article-header .eyebrow { justify-content: flex-start; }
+.case-hero h1, .article-header h1 { margin-inline: 0; }
+.case-deck, .article-header .article-deck { margin-inline: 0; }
+.case-meta, .article-meta { justify-content: flex-start; }
+.page-side-note-center { margin-inline: 0; text-align: left; }
+.about-col { margin-inline: 0; }
+.container.page-heading { margin-inline: auto; }
+
+/* ===== Mobile hero stack + compact header (2026-12-26) =====
+   iPhone 8+ (414x736): intro overlapped ABDUL, header controls
+   oversized. Mobile hero is now a plain flow stack —
+   roles -> intro -> name -> portrait -> scroll cue — nothing
+   absolutely positioned over text, so overlap is impossible at
+   any height. Desktop composition untouched. */
+@media (max-width: 640px) {
+  .header-bar { height: 56px; gap: 6px; padding-inline: 16px; }
+  .site-header .icon-button,
+  .site-header .icon-button.menu-toggle { width: 40px; height: 40px; }
+  .hire-button { height: 40px; padding: 0 12px; font-size: 13px; gap: 5px; }
+  .header-actions { gap: 6px; }
+  .header-mark { height: 14px; }
+
+  .home-hero {
+    display: flex; flex-direction: column;
+    min-height: 100svh;
+  }
+  .hh-top {
+    order: 1; flex-direction: column; align-items: flex-start;
+    gap: .8rem; padding: 4.75rem var(--gutter) 0;
+  }
+  .hh-roles { font-size: 1.45rem; line-height: 1.08; }
+  .hh-desc { text-align: left; max-width: none; font-size: .95rem; line-height: 1.55; }
+  .hh-name {
+    order: 2; position: relative; inset: auto; bottom: auto;
+    transform: none; margin-top: 1.25rem;
+    font-size: 20vw; line-height: .84;
+  }
+  .hh-outline .hh-ltr { -webkit-text-stroke-width: 1.5px; }
+  .hh-portrait {
+    order: 3; position: relative; bottom: auto; left: auto;
+    transform: none; height: auto; align-self: center;
+    margin-top: .5rem;
+  }
+  .hh-portrait img { width: min(60vw, 15rem); height: auto; }
+  .hh-melt { display: none; }
+  .hh-scroll-cue {
+    order: 4; position: relative; bottom: auto; left: auto;
+    margin: 1rem var(--gutter) 1.5rem;
+  }
+  .hh-avail { display: none; }
+}

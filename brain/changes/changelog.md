@@ -182,3 +182,7 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — Session 45: Hero/header breathing space
 
 - **Change:** Hero content pushed down from fixed header (hh-top padding-top 8rem test proportion, 7rem short heights, mobile 6.5rem; portrait 78svh cap, name 24vw cap; hero full 100svh) → **Reason:** owner order (header/landing too joined) → **Affected Area:** `app/globals.css` → **Evidence:** build pass, headless dark 1440×900/1366×768/390×844 measured gaps, overflow 0, screenshots v17-hero-gap-*.png → **Status:** Verified locally, push pending.
+
+## 2026-12-26 — Session 46: Full-width sweep + mobile hero stack
+
+- **Change:** Test gutter system site-wide (--gutter clamp(16px,2.1vw,48px), container uncapped, statement/principles inner caps removed, headings/closing CTA/about left-aligned, writing rows + stats + footer gutter-to-gutter, wordmark cap raised); inner-page headings left-aligned; mobile header compact (40px controls) and hero flow stack roles→intro→name→portrait→cue with no overlap → **Reason:** owner zoom-out comparison + iPhone 8+ screenshot → **Affected Area:** `app/globals.css` → **Evidence:** build pass, headless measured 1920 (40–1880 all sections), 1440 dark+light (30–1410), 2560 (48–2512), inner pages 40–1880, mobile 414×736/390×844 no-overlap measured, screenshots v18-*.png, overflow 0, page errors 0 → **Status:** Verified locally, push pending.

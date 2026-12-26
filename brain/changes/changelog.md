@@ -186,3 +186,7 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — Session 46: Full-width sweep + mobile hero stack
 
 - **Change:** Test gutter system site-wide (--gutter clamp(16px,2.1vw,48px), container uncapped, statement/principles inner caps removed, headings/closing CTA/about left-aligned, writing rows + stats + footer gutter-to-gutter, wordmark cap raised); inner-page headings left-aligned; mobile header compact (40px controls) and hero flow stack roles→intro→name→portrait→cue with no overlap → **Reason:** owner zoom-out comparison + iPhone 8+ screenshot → **Affected Area:** `app/globals.css` → **Evidence:** build pass, headless measured 1920 (40–1880 all sections), 1440 dark+light (30–1410), 2560 (48–2512), inner pages 40–1880, mobile 414×736/390×844 no-overlap measured, screenshots v18-*.png, overflow 0, page errors 0 → **Status:** Verified locally, push pending.
+
+## 2026-12-26 — Session 47: Statement centred + Three rules + home About removed + About landing editorial
+
+- **Change:** Quote centred (3 lines @1440); principles heading "Three rules the studio runs on."; home About block removed (content already on /about); About landing editorial layout with portrait column + facts row → **Reason:** owner orders → **Affected Area:** `app/globals.css`, `app/page.tsx`, `app/about/page.tsx` → **Evidence:** build pass, headless dark 1440+414 measured, overflow 0, page errors 0, screenshots v19-*.png → **Status:** Verified locally, push pending.

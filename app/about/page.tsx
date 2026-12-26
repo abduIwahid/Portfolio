@@ -15,19 +15,27 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return <>
-    <section className="hero hero-echo"><div className="container hero-stage">
-      <p className="eyebrow hero-eyebrow">About me</p>
-      <div className="hero-headline-wrap about-headline-wrap">
-        <h1 className="hero-giant"><span className="hg-mask"><span className="hg-line hg-solid">Curious about the model.</span></span><span className="hg-mask hg-d2"><span className="hg-line hg-serifline">Serious about the system.</span></span></h1>
-        <span className="hero-portrait" data-cursor="native">
+    <section className="ab-landing"><div className="ab-wrap">
+      <p className="ab-eyebrow">About me</p>
+      <div className="ab-grid">
+        <div className="ab-copy">
+          <h1 className="ab-heading">Curious about<br />the <em>model.</em><br />Serious about<br />the <em>system.</em></h1>
+          <p className="ab-summary">{profile.summary}</p>
+          <div className="ab-actions"><Link className="button button-primary" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link><a className="button button-secondary" href="/CV.pdf" download>Download CV <Download size={16} /></a></div>
+          <div className="ab-socials"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a><a href={`mailto:${profile.email}`}><Mail size={16} /> Email</a></div>
+        </div>
+        <figure className="ab-portrait">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={heroCutout} alt="" aria-hidden="true" className="hero-cutout" />
-        </span>
+          <img src={heroCutout} alt="Abdul Wahid" />
+          <figcaption>Abdul Wahid — AI/ML Developer, Attock</figcaption>
+        </figure>
       </div>
-
-      <p className="hero-copy hero-copy-center">{profile.summary}</p>
-      <div className="hero-actions hero-actions-center"><Link className="button button-primary" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link><a className="button button-secondary" href="/CV.pdf" download>Download CV <Download size={16} /></a></div>
-      <div className="hero-socials hero-socials-center"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a><a href={`mailto:${profile.email}`}><Mail size={16} /> Email</a></div>
+      <dl className="ab-facts">
+        <div><dt>Based</dt><dd>Attock · Pakistan</dd></div>
+        <div><dt>Degree</dt><dd>BS Artificial Intelligence</dd></div>
+        <div><dt>CGPA</dt><dd>3.46/4.00</dd></div>
+        <div><dt>Internship</dt><dd>Ezitech Institute</dd></div>
+      </dl>
     </div></section>
 
     <section className="section"><div className="container"><Reveal className="reveal-auto"><div className="stats-strip"><div className="stat-item"><span className="stat-value">BS AI</span><span className="stat-label">COMSATS, Attock Campus</span></div><div className="stat-item"><span className="stat-value">ML + AI</span><span className="stat-label">Core technical interests</span></div><div className="stat-item"><span className="stat-value">15</span><span className="stat-label">Projects documented here</span></div><div className="stat-item"><span className="stat-value">2026</span><span className="stat-label">ML internship experience</span></div></div></Reveal><p className="fine-print">Project count reflects the currently documented portfolio, not an independent measure of impact. Details and limits are provided on each project page.</p></div></section>

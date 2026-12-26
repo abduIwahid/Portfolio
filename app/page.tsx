@@ -8,7 +8,7 @@ import { Reveal } from '@/components/reveal';
 import { PrinciplesStack } from '@/components/principles-stack';
 import { TextMarquee } from '@/components/text-marquee';
 import { ProofStrip } from '@/components/proof-strip';
-import { heroCutout } from './hero-image';
+import { HomeHero } from '@/components/home-hero';
 
 const HOME_PROJECT_SLUGS = ['apna-kiryana', 'planbanao', 'medisight-ai', 'digitnet', 'relief-planner'];
 const homeProjects = HOME_PROJECT_SLUGS.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
@@ -21,16 +21,8 @@ const PRINCIPLES = [
 
 export default function HomePage() {
   return <>
-    <section className="hero hero-echo"><div className="container hero-stage">
-      <p className="eyebrow hero-eyebrow">AI/ML Developer</p>
-      <div className="hero-headline-wrap">
-        <h1 className="hero-giant"><span className="hg-mask"><span className="hg-line hg-solid">Make the model.</span></span><span className="hg-mask hg-d2"><span className="hg-line hg-serifline">Question the result.</span></span></h1>
-        <span className="hero-portrait" data-cursor="native">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={heroCutout} alt="" aria-hidden="true" className="hero-cutout" />
-        </span>
-      </div>
-
+    <HomeHero />
+    <section className="home-hero-after"><div className="container hero-stage">
       <p className="hero-copy hero-copy-center">I&apos;m <span className="accent-serif accent-serif-name">Abdul Wahid</span>, a 5th-semester BS Artificial Intelligence student at COMSATS University Islamabad (Attock Campus, CGPA 3.46/4.00) building practical machine-learning systems: explainable models, honest evaluation, and the software around them.</p><div className="hero-actions hero-actions-center"><Link className="button button-primary" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link><a className="button button-secondary" href="/CV.pdf" download>Download CV <Download size={16} /></a></div><div className="hero-socials hero-socials-center"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a><a href={`mailto:${profile.email}`}><Mail size={16} /> Email</a></div>
     </div></section>
 

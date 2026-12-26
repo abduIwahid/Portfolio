@@ -23,6 +23,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const anchorRef = useRef(0);
@@ -46,6 +47,15 @@ export function SiteHeader() {
      panel is open the bar never hides: the panel hangs from it. Reads
      plain window scroll, so it behaves the same with and without
      Lenis (which runs in window mode and drives the real scroll). */
+  /* Transparent-over-hero (test portfolio, 2026-12-26): past 40px the
+     bar turns frosted (bg + blur in CSS); at the top it is clear. */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     anchorRef.current = window.scrollY;
     if (open) {
@@ -126,8 +136,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`site-header${hidden ? ' is-hidden' : ''}`} ref={headerRef}>
-        <div className="container header-bar">
+      <header className={`site-header${hidden ? ' is-hidden' : ''}${scrolled || open ? ' is-scrolled' : ''}`} ref={headerRef}>
+        <div className="header-bar">
           <div className="header-left">
             <button
               ref={toggleRef}

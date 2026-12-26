@@ -50,6 +50,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             )}
             <div className="pg-scrim" />
             <span className="pg-idx">{String(i + 1).padStart(2, '0')}</span>
+            <span className="pg-label" aria-hidden="true">{project.name}</span>
             <div className="pg-pbtns">
               {project.repo && (
                 <a

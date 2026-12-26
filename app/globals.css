@@ -7643,3 +7643,24 @@ html.custom-cursor-on [data-cursor="native"] * {
 @media screen and (min-width: 1280px) {
   .cv2-grid { grid-template-columns: minmax(0, 1fr) 340px; }
 }
+/* CV footnote readable (2026-12-26): was 11px muted, left-aligned
+   in an 880px box with negative top margin — looked dim/clipped
+   under the now full-width sheet. Centred, proper size/contrast,
+   clear spacing above the footer. Print already hides it. */
+.cv-footnote {
+  margin: 30px auto 76px;
+  max-width: 760px;
+  padding-inline: 16px;
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: center;
+}
+.cv-footnote a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.cv-footnote a svg { display: inline-block; vertical-align: -1px; }

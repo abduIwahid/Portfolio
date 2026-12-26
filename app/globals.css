@@ -6489,6 +6489,7 @@ html.custom-cursor-on [data-cursor="native"] * {
 }
 
 .hs-shot {
+  flex: 0 0 auto;
   width: min(520px, 86vw);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -6534,6 +6535,9 @@ html.custom-cursor-on [data-cursor="native"] * {
 
 .hs-name {
   margin: 0;
+  min-height: 1.2em;
+  display: flex;
+  align-items: center;
   font-size: clamp(25px, 3.4vw, 32px);
   font-weight: 800;
   letter-spacing: -.02em;
@@ -6546,11 +6550,20 @@ html.custom-cursor-on [data-cursor="native"] * {
   color: var(--muted);
   max-width: 540px;
   z-index: 1;
+  /* Fixed block so every panel aligns: shot, name, summary, tags and
+     links sit at the same height on all 15 panels (owner, 2026-12-26). */
+  height: calc(1.55em * 6);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .hs-tags {
   justify-content: center;
   z-index: 1;
+  min-height: 34px;
+  align-items: center;
 }
 
 .hs-links {
@@ -6614,6 +6627,8 @@ html.custom-cursor-on [data-cursor="native"] * {
 
   .hs-summary {
     font-size: 13.5px;
+    height: calc(1.55em * 7);
+    -webkit-line-clamp: 7;
   }
 
   .hs-word {
@@ -6981,4 +6996,17 @@ html.custom-cursor-on [data-cursor="native"] * {
 @media (prefers-reduced-motion: no-preference) {
   .fe-bar-track span { animation: fe-bar-in .9s var(--ease-house) both; transform-origin: left; }
   @keyframes fe-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* ===== Mobile hero balance + projects alignment (2026-12-26) =====
+   Owner: on phones the About portrait was so large the headline
+   looked small beside it, with dead space left of the portrait.
+   Phone hero: headline up, portrait down, reserved band trimmed.
+   Desktop composition untouched. */
+@media (max-width: 640px) {
+  .hero-headline-wrap.about-headline-wrap .hg-line { font-size: 8.9cqw; }
+  .hero-headline-wrap.about-headline-wrap .hg-serifline { font-size: 8.2cqw; }
+  .hero-headline-wrap { padding-bottom: 58px; }
+  .hero-headline-wrap.about-headline-wrap { padding-bottom: 104px; }
+  .hero-portrait { height: clamp(98px, 27vw, 124px); }
 }

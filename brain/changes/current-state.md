@@ -122,3 +122,6 @@ Portfolio source implementation created on 2026-10-14. Session 03 completed on 2
 
 ## 2026-12-26 — CV page projects reordered (session 36)
 - The /cv Projects section lists WhyRisk, Apna Kiryana, Study Hub and Plan Banao in that order; the owner has not yet picked a fifth. DigitNet and Relief Planner remain on /projects. Session: `brain/changes/sessions/2026-12-26-36-cv-projects.md`.
+
+## 2026-12-26 — Mobile alignment fixes (session 37)
+- /projects panels now align across all 15 projects; the phone hero (Home + About) has a larger headline and smaller portrait with the dead space removed. Session: `brain/changes/sessions/2026-12-26-37-mobile-alignment.md`.

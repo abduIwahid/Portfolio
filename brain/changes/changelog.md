@@ -153,3 +153,6 @@ The footer name animation now replays on every page load, refresh and route chan
 
 ## 2026-12-26 — CV page projects reordered (session 36)
 - **Change:** `CV_PROJECT_SLUGS` in `app/cv/page.tsx` is now WhyRisk, Apna Kiryana, Study Hub, Plan Banao (owner-chosen order); DigitNet and Relief Planner removed from the /cv list only → **Reason:** owner order → **Affected Area:** `app/cv/page.tsx` → **Status:** Verified live after deploy (see session file).
+
+## 2026-12-26 — Mobile alignment fixes (session 37)
+- **Change:** /projects panels align element-for-element (fixed-height clamped summary, fixed name/tag rows, non-flexing shot); phone hero rebalanced — About headline larger, portrait smaller, dead band trimmed → **Reason:** owner phone screenshots → **Affected Area:** `app/globals.css` → **Status:** Verified live after deploy (see session file).

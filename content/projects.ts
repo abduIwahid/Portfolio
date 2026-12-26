@@ -114,7 +114,7 @@ export const projects: Project[] = [
     slug: 'relief-planner', name: 'Relief Planner', category: 'Applied AI', kind: 'Hackathon · Optimization',
     summary: 'A relief-distribution planner built in one day at HackSphere \'26 Round 1, placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation\'s constraints from the brief; the plan itself, trucks, routes and warehouse allocation, is computed entirely in deterministic Python and passes eight self-checks before it is shown.',
     problem: 'A relief operation is briefed in prose: how many people, which warehouses, how many trucks, what each area needs. Turning that into a distribution plan by hand is slow arithmetic under pressure, and a plausible-sounding plan can still break a hard limit. The planner has to respect every constraint in the brief and show that it did.',
-    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 1, CUI Attock, 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).', featured: true,
+    role: 'Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.', status: 'Built at HackSphere \'26 Round 1, CUI Attock, 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).', featured: false,
     stack: ['Python', 'Groq'],
     highlights: ['One command runs the whole system: python relief-system/run.py takes a brief file and produces the plan', 'Python standard library only; the model reads the brief in JSON mode and every figure in the plan is computed in code', 'Eight self-checks run on every plan before it is shown', 'Placed 7th of 20+ teams with 88.5/100 and qualified for Round 2'],
     approach: [
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     slug: 'predictly', name: 'Predictly', category: 'Applied AI', kind: 'Property intelligence · Web app',
     summary: 'A real-estate valuation dashboard that combines market context with transparent, local image-quality signals.',
     problem: 'Property estimates are easy to present as precise even when inputs are incomplete. Predictly separates its estimate from image-derived signals and makes the supporting context visible.',
-    role: 'Personal project; implementation and limitations are described in the public repository.', status: 'Real-Estate Valuation Web App', featured: true,
+    role: 'Personal project; implementation and limitations are described in the public repository.', status: 'Real-Estate Valuation Web App', featured: false,
     stack: ['Python', 'Flask', 'Pillow', 'JavaScript', 'Leaflet'],
     highlights: ['Property estimates for Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan', 'Local image analysis for brightness, colour richness, contrast, and sharpness', 'PDF report, historical-trend views, map exploration, and mortgage estimate', 'Comparable listings and amenity adjustments are presented as contextual features, not independently verified market data'],
     approach: [
@@ -253,7 +253,7 @@ export const projects: Project[] = [
     slug: 'customer-churn-prediction', name: 'Customer Churn Prediction', category: 'Machine Learning', kind: 'Classification · Coursework',
     summary: 'A supervised-learning study comparing classification approaches for identifying customers who may leave a service.',
     problem: 'Retention teams need useful risk signals, but classifying churn requires more than selecting a model with a high headline accuracy. Precision, recall, F1, class balance, and the decision threshold all matter.',
-    role: 'Team coursework project; model experimentation and analysis are represented in the public repository.', status: 'Customer Churn Prediction', featured: true,
+    role: 'Team coursework project; model experimentation and analysis are represented in the public repository.', status: 'Customer Churn Prediction', featured: false,
     stack: ['Python', 'Pandas', 'NumPy', 'scikit‑learn', 'Matplotlib', 'Seaborn'],
     highlights: ['Data cleaning and exploratory analysis', 'Compared Logistic Regression, Random Forest, and an MLP classifier', 'Explored clustering as a complementary unsupervised view of customer groups', 'Selected Logistic Regression for the reported baseline result'],
     approach: [

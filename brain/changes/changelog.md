@@ -164,3 +164,6 @@ The footer name animation now replays on every page load, refresh and route chan
 
 ## 2026-12-26 — Test hero + dark palette (session 40)
 - **Change:** Home hero replaced with test-portfolio composition (giant ABDUL/WAHID behind portrait, roles left, intro right, starfield + parallax); dark theme tokens now test palette (#08080a/#f3f1ea/#e8641b); header centre already aw logo → **Reason:** owner-approved preview → **Affected Area:** `components/home-hero.tsx`, `app/page.tsx`, `app/globals.css` → **Status:** Build + headless screenshots verified locally; push pending (parent).
+
+## 2026-12-26 — Featured five pinned order (session 41)
+- **Change:** Home featured = Study Hub (pinned 1st), WhyRisk, Apna Kiryana, Plan Banao, DigitNet; featured flags aligned → **Reason:** owner order → **Affected Area:** `app/page.tsx`, `content/projects.ts` → **Status:** Build + headless verified locally; push pending (parent).

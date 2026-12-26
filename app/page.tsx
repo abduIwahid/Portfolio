@@ -10,7 +10,8 @@ import { TextMarquee } from '@/components/text-marquee';
 import { ProofStrip } from '@/components/proof-strip';
 import { HomeHero } from '@/components/home-hero';
 
-const HOME_PROJECT_SLUGS = ['apna-kiryana', 'planbanao', 'medisight-ai', 'digitnet', 'relief-planner'];
+// Study Hub is pinned first, always (Wadi, 26 Dec 2026).
+const HOME_PROJECT_SLUGS = ['study-hub', 'medisight-ai', 'apna-kiryana', 'planbanao', 'digitnet'];
 const homeProjects = HOME_PROJECT_SLUGS.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
 
 const PRINCIPLES = [

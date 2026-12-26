@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, Github } from 'lucide-react';
 import type { Project } from '@/content/projects';
-import { shotFallback, shotSrcSet, shotUrl } from './project-shot';
+import { shotUrl } from './project-shot';
 
 /**
  * Home "Selected work" — expanding panel gallery (owner-approved design,
@@ -37,17 +37,12 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             tabIndex={0}
             aria-label={`${project.name}: activate to expand`}
           >
-            {project.demo && (
-              <img
+            <img
                 className="pg-shot"
-                src={shotUrl(project.demo, 1240)}
-                srcSet={shotSrcSet(project.demo)}
-                sizes="(max-width: 768px) 78vw, 990px"
-                alt={`Live screenshot of ${project.name}`}
+                src={shotUrl(project.slug)}
+                alt={`Screenshot of ${project.name}`}
                 loading="lazy"
-                onError={shotFallback(project.demo)}
               />
-            )}
             <div className="pg-scrim" />
             <span className="pg-idx">{String(i + 1).padStart(2, '0')}</span>
             <span className="pg-label" aria-hidden="true">{project.name}</span>

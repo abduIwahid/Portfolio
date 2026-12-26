@@ -68,7 +68,7 @@ export const projects: Project[] = [
 
   {
     slug: 'medisight-ai', name: 'WhyRisk', category: 'Machine Learning', kind: 'ML engineering · Internship',
-    summary: 'A live explainable healthcare risk platform: a LightGBM diabetes risk model trained on 70,692 health records (BRFSS), with patient‑level SHAP explanations and role‑based access for patients, doctors, and admins.',
+    summary: 'A live explainable healthcare risk platform with three LightGBM risk models — diabetes (70,692 BRFSS records), heart disease (BRFSS, AUC 0.8385) and kidney disease (400-record UCI CKD dataset, shown with a small-data warning) — with patient-level SHAP explanations and role-based access for patients, doctors, and admins.',
     problem: 'Healthcare prediction work is not only about producing a score. Models need reproducible experiments, understandable feature contributions, and clear boundaries around what a prediction can and cannot say.',
     role: 'Designed and built as Machine Learning Intern (Remote) at Ezitech Institute (Eziline Software House); maintained and improved since.', status: 'Built during internship, Jul–Sep 2026. Live and actively maintained.', featured: true,
     stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'MLflow', 'FastAPI', 'Next.js', 'TypeScript', 'Supabase', 'Docker'],

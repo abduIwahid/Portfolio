@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-26 (session 48): self-hosted project screenshots in public/shots (mShots removed), WhyRisk three-model summary, statement exact test layout (centred narrow column, left-aligned text).
+
 Project initialized. No code yet.
 
 ## 2026-10-14 — Documentation scaffold

@@ -7501,3 +7501,36 @@ html.custom-cursor-on [data-cursor="native"] * {
 /* Case-page self-hosted shot (2026-12-26) */
 .case-hero .project-shot { display: block; margin-top: 2.5rem; border-radius: 1rem; overflow: hidden; border: 1px solid var(--border); }
 .case-hero .project-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+
+/* ===== Statement exact test proportions (2026-12-26) =====
+   Test values: padding 10rem gutter, inner 80rem centred, eyebrow
+   margin-bottom 3rem, passage 3rem/1.25, sig margin-top 3rem
+   1.25rem, eyebrow .8125rem/.22em gap .75rem dot .5rem.
+   Test root is fluid: .833333vw @1025-1440 (=12px @1440),
+   .79vw @1441-1920. Main root unscaled, so rem values are
+   converted to the same vw proportions: @1440 inner 960px
+   (66.7vw, left 240px = 16.7%), passage 36px, padding 120px. */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .st-statement { padding-block: 8.333vw; }
+  .st-inner { max-width: 66.667vw; }
+  .st-eyebrow { font-size: .677vw; gap: .625vw; margin-bottom: 2.5vw; }
+  .st-eyebrow::before { width: .417vw; height: .417vw; }
+  .st-passage { font-size: 2.5vw; line-height: 1.25; }
+  .st-sig { margin-top: 2.5vw; font-size: 1.042vw; }
+}
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .st-statement { padding-block: 7.9vw; }
+  .st-inner { max-width: 63.2vw; }
+  .st-eyebrow { font-size: .642vw; gap: .593vw; margin-bottom: 2.37vw; }
+  .st-eyebrow::before { width: .395vw; height: .395vw; }
+  .st-passage { font-size: 2.37vw; line-height: 1.25; }
+  .st-sig { margin-top: 2.37vw; font-size: .988vw; }
+}
+@media (min-width: 1921px) {
+  .st-statement { padding-block: 152px; }
+  .st-inner { max-width: 1216px; }
+  .st-eyebrow { font-size: 12.35px; gap: 11.4px; margin-bottom: 45.6px; }
+  .st-eyebrow::before { width: 7.6px; height: 7.6px; }
+  .st-passage { font-size: 45.6px; line-height: 1.25; }
+  .st-sig { margin-top: 45.6px; font-size: 19px; }
+}

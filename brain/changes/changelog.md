@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-26 (session 49): statement exact test proportions (inner 960px @1440, 36px/1.25, 4 lines, padding 120px).
 - 2026-12-26 (session 48): self-hosted project screenshots in public/shots (mShots removed), WhyRisk three-model summary, statement exact test layout (centred narrow column, left-aligned text).
 
 Project initialized. No code yet.

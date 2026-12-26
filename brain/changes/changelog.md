@@ -193,3 +193,7 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — Session 47: Statement centred + Three rules + home About removed + About landing editorial
 
 - **Change:** Quote centred (3 lines @1440); principles heading "Three rules the studio runs on."; home About block removed (content already on /about); About landing editorial layout with portrait column + facts row → **Reason:** owner orders → **Affected Area:** `app/globals.css`, `app/page.tsx`, `app/about/page.tsx` → **Evidence:** build pass, headless dark 1440+414 measured, overflow 0, page errors 0, screenshots v19-*.png → **Status:** Verified locally, push pending.
+
+## 2026-12-26 — Session 50: About landing V4 dossier
+
+- **Change:** About landing replaced with Wadi's picked V4 dossier preview — mono file bar, dashed portrait frame "SUBJECT AW—024", numbered fact rows 01–04, mono buttons/socials; rest of About page intact → **Reason:** owner picked design 4 of 4 previews → **Affected Area:** `app/about/page.tsx`, `app/globals.css` → **Evidence:** build pass, headless dark 1440+414 + light 1440, overflow 0, page errors 0, screenshots v22-*.png → **Status:** Verified locally, push pending.

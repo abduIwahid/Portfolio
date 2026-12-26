@@ -7534,3 +7534,41 @@ html.custom-cursor-on [data-cursor="native"] * {
   .st-passage { font-size: 45.6px; line-height: 1.25; }
   .st-sig { margin-top: 45.6px; font-size: 19px; }
 }
+
+/* ===== About landing: V4 dossier (2026-12-26, Wadi picked preview 4) ===== */
+.ab-dossier { --ab-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; padding: calc(72px + clamp(1.25rem, 3vw, 2.5rem)) var(--gutter) clamp(3rem, 6vw, 5rem); }
+.ab-filebar { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-family:var(--ab-mono); font-size:.71875rem; letter-spacing:.06em; color:var(--muted); border:1px dashed var(--border-strong, var(--border)); padding:.75rem 1rem; }
+.ab-filebar b { color:var(--accent); font-weight:600; }
+.ab-dossier .ab-grid { grid-template-columns: 340px 1fr; gap: clamp(1.75rem, 3.5vw, 4rem); margin-top:2.5rem; }
+.ab-dossier .ab-portrait { border:1px dashed color-mix(in srgb, var(--accent) 55%, transparent); padding:1rem; }
+.ab-dossier .ab-portrait img { height:430px; max-height:none; background:radial-gradient(ellipse at 50% 92%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%); border:0; border-radius:0; padding-top:0; }
+.ab-dossier .ab-portrait figcaption { display:flex; justify-content:space-between; font-family:var(--ab-mono); font-size:.6875rem; letter-spacing:.08em; border-top:1px dashed var(--border); padding-top:.75rem; margin-top:.625rem; }
+.ab-dossier .ab-portrait figcaption b { color:var(--accent); }
+.ab-dossier .ab-heading { font-family:var(--font-display),'Arial Narrow',sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(2.5rem,4.8vw,4.75rem); line-height:1.02; letter-spacing:.01em; }
+.ab-dossier .ab-heading em { font-family:var(--font-playfair),'Playfair Display',Georgia,serif; font-style:italic; text-transform:none; color:var(--accent); }
+.ab-dossier .ab-summary { margin-top:1.5rem; max-width:60ch; font-size:1rem; }
+.ab-rows { margin:1.625rem 0 0; border-top:1px dashed var(--border); }
+.ab-rows > div { display:grid; grid-template-columns:190px 1fr auto; gap:1.125rem; align-items:baseline; padding:.9375rem .125rem; border-bottom:1px dashed var(--border); }
+.ab-rows dt { font-family:var(--ab-mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.ab-rows dd { margin:0; font-size:1.03125rem; font-weight:600; color:var(--foreground); }
+.ab-rows span { font-family:var(--ab-mono); font-size:.6875rem; color:var(--accent); }
+.ab-dossier .ab-actions { align-items:center; gap:.875rem; }
+.ab-btn { display:inline-flex; align-items:center; gap:.5rem; font-family:var(--ab-mono); font-size:.8125rem; letter-spacing:.04em; padding:.8125rem 1.375rem; border:1px solid var(--border-strong, var(--border)); color:var(--foreground); text-decoration:none; transition:border-color .25s ease, color .25s ease, background .25s ease; }
+.ab-btn:hover { border-color:var(--accent); color:var(--accent); }
+.ab-btn-solid { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+.ab-btn-solid:hover { color:#fff; filter:brightness(1.08); }
+.ab-dossier .ab-socials { margin:0 0 0 auto; gap:1.5rem; }
+.ab-dossier .ab-socials a { font-family:var(--ab-mono); font-size:.78125rem; color:var(--muted); }
+.ab-dossier .ab-socials a:hover { color:var(--accent); }
+@media (max-width: 900px) {
+  .ab-dossier .ab-grid { grid-template-columns:1fr; }
+  .ab-dossier .ab-portrait { max-width:340px; }
+  .ab-rows > div { grid-template-columns:120px 1fr auto; }
+  .ab-dossier .ab-socials { margin-left:0; }
+}
+@media (max-width: 480px) {
+  .ab-filebar-status { display:none; }
+  .ab-dossier .ab-portrait img { height:360px; }
+  .ab-rows > div { grid-template-columns:92px 1fr auto; gap:.75rem; }
+  .ab-rows dd { font-size:.9375rem; }
+}

@@ -1,0 +1,7 @@
+# Session 52 — Centred wide inner page headings + CV sheet full width (2026-12-26)
+
+- **Headings centred:** appended `.page-heading` centre rules in `app/globals.css` (eyebrow justify centre, title/intro text centre, intro/actions auto margins), reversing the full-width pass's left alignment for heading blocks only — Projects, CV, Links, Writing (also Contact/Privacy/404 share the block; Privacy reading column stays left, centred as a column). Projects side note back to centred footnote. About dossier landing is custom markup (no `.page-heading`) and is unchanged; case/article heroes and section headings stay left/full-width.
+- **Headings wider:** heading block max-width 850→1180px, h1 `clamp(44px, 7.5vw, 108px)` (108px @1440, 2 lines on all four pages), intro max-width 680→840px at 18px. Mobile h1 `clamp(40px, 11.5vw, 56px)` — Projects 3 lines, CV 2 lines @414.
+- **CV sheet wider:** screen-only `.cv-sheet { max-width: none; width: 100% }` inside the gutter container (30–1410 @1440, 16–398 @414), `.cv2` padding to 64px cap, sidebar column 340px ≥1280px. Print rules untouched (full page width, no padding/border).
+- **Evidence:** `npm run build` pass; headless dark 1440 Projects/CV/Links/Writing/About + 414 Projects/CV — heading/h1/eyebrow/intro/side-note centres all 720 exact @1440 (207 @414), overflow 0, page errors 0. Screenshots v24-*.png.
+- **Status:** Verified locally, push pending (parent pushes).

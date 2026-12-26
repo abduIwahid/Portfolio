@@ -159,3 +159,5 @@ The footer name animation now replays on every page load, refresh and route chan
 
 ## 2026-12-26 — Principles cards flattened (session 38)
 - **Change:** Working principles cards no longer float — shadow, gradient, scale-down and dimming removed; sticky stacking with peek strips kept → **Reason:** owner order → **Affected Area:** `app/globals.css`, `components/principles-stack.tsx` → **Status:** Verified live after deploy (see session file).
+
+- 2026-12-26 (39): new outlined portrait on home/about (transparent); principles cards hug content.

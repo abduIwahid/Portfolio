@@ -167,3 +167,6 @@ The footer name animation now replays on every page load, refresh and route chan
 
 ## 2026-12-26 — Featured five pinned order (session 41)
 - **Change:** Home featured = Study Hub (pinned 1st), WhyRisk, Apna Kiryana, Plan Banao, DigitNet; featured flags aligned → **Reason:** owner order → **Affected Area:** `app/page.tsx`, `content/projects.ts` → **Status:** Build + headless verified locally; push pending (parent).
+
+## 2026-12-26 — Hero particles/mouse + statement quote + relocations (session 42)
+- **Change:** Hero starfield clearly visible both themes (900-cap density, opacity 0.5–0.95, 35% orange); hero mouse = test values exactly (portrait rotate px*3deg, translate px*14/py*10 instant, particles lerp 0.04, name no mouse parallax); THE PRACTICE Playfair statement with word scrub after hero, marquee untouched after it; featured gallery stays main design (test redesign cancelled by owner, reverted); ProofStrip stats after featured, before Working principles; intro/CTAs/socials relocated to About block above closing CTA → **Reason:** owner orders → **Affected Area:** `components/home-hero.tsx`, `components/statement.tsx`, `app/page.tsx`, `app/layout.tsx`, `app/globals.css` → **Status:** Build + headless verified locally; push pending (parent).

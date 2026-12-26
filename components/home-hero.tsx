@@ -34,7 +34,8 @@ function Letters({ word, delay }: { word: string; delay: number }) {
 export function HomeHero() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const nameRef = useRef<HTMLHeadingElement | null>(null);
-  const portraitRef = useRef<HTMLDivElement | null>(null);
+  const portraitRef = useRef<HTMLImageElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -43,31 +44,35 @@ export function HomeHero() {
     if (!ctx) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:769px)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
     let height = 0;
+    /* Test field: 900 points, opacity .75, 35% orange. Canvas port
+       keeps that density/brightness (previous main field was ~130
+       dots at .15-.65 opacity — effectively invisible, Wadi). */
     let dots: { x: number; y: number; r: number; d: number; o: number; orange: boolean; ph: number }[] = [];
     let raf = 0;
-    let mx = 0.5;
-    let my = 0.5;
-    let tx = 0.5;
-    let ty = 0.5;
-    let lastNx = 0;
-    let lastNy = 0;
+    /* Particle rotation targets, test values: mx lerps .04 toward
+       (clientX/innerWidth - .5) * 1.6, my toward (clientY/innerHeight - .5). */
+    let mx = 0;
+    let my = 0;
+    let tx = 0;
+    let ty = 0;
 
     const resize = () => {
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      const n = Math.min(220, Math.floor((width * height) / 9000));
+      const n = Math.min(900, Math.max(320, Math.floor((width * height) / 1300)));
       dots = Array.from({ length: n }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: (Math.random() * 1.6 + 0.6) * dpr,
+        r: (Math.random() * 1.7 + 0.8) * dpr,
         d: Math.random() * 0.8 + 0.2,
-        o: Math.random() * 0.5 + 0.15,
-        orange: Math.random() < 0.28,
+        o: Math.random() * 0.45 + 0.5,
+        orange: Math.random() < 0.35,
         ph: Math.random() * 6.28,
       }));
     };
@@ -77,44 +82,73 @@ export function HomeHero() {
       const base = dark ? '243,241,234' : '23,23,23';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const p of dots) {
-        const tw = reduceMotion ? 1 : 0.65 + 0.35 * Math.sin(t / 900 + p.ph);
+        const tw = reduceMotion ? 1 : 0.75 + 0.25 * Math.sin(t / 900 + p.ph);
+        /* Field rotation (test rotY mx*.35 / rotX my*.25) as depth
+           parallax: deeper dots travel further with the mouse. */
+        const ox = mx * 0.35 * 90 * p.d * dpr;
+        const oy = my * 0.25 * 90 * p.d * dpr;
         ctx.beginPath();
-        ctx.arc(
-          (p.x + (mx - 0.5) * 0.03 * p.d) * canvas.width,
-          (p.y + (my - 0.5) * 0.03 * p.d) * canvas.height,
-          p.r,
-          0,
-          6.29,
-        );
+        ctx.arc(p.x * canvas.width + ox, p.y * canvas.height + oy, p.r, 0, 6.29);
         ctx.fillStyle = p.orange
-          ? `rgba(255,138,61,${Math.min(1, p.o * 1.4) * tw})`
+          ? `rgba(255,138,61,${Math.min(1, p.o * 1.15) * tw})`
           : `rgba(${base},${p.o * tw})`;
         ctx.fill();
+        if (p.r > 2 * dpr) {
+          ctx.beginPath();
+          ctx.arc(p.x * canvas.width + ox, p.y * canvas.height + oy, p.r * 2.6, 0, 6.29);
+          ctx.fillStyle = p.orange
+            ? `rgba(255,138,61,${0.1 * tw})`
+            : `rgba(${base},${0.08 * tw})`;
+          ctx.fill();
+        }
       }
     };
 
     const loop = (t: number) => {
-      mx += (tx - mx) * 0.045;
-      my += (ty - my) * 0.045;
+      mx += (tx - mx) * 0.04;
+      my += (ty - my) * 0.04;
       draw(t);
-      const nx = (mx - 0.5) * -22;
-      const ny = (my - 0.5) * -10;
-      if (Math.abs(nx - lastNx) > 0.05 || Math.abs(ny - lastNy) > 0.05) {
-        lastNx = nx;
-        lastNy = ny;
-        if (nameRef.current) {
-          nameRef.current.style.transform = `translate(${nx}px, calc(5% + ${ny}px))`;
-        }
-        if (portraitRef.current) {
-          portraitRef.current.style.transform = `translateX(calc(-50% + ${(mx - 0.5) * 14}px))`;
-        }
-      }
       raf = requestAnimationFrame(loop);
     };
 
+    /* Test mouse behaviour, exact values: portrait img gets
+       rotate = px*3deg, translate = px*14px py*10px, applied
+       instantly on pointermove (no lerp); name letters do not
+       move with the mouse on test (scroll scrub only, below). */
     const onPointer = (e: PointerEvent) => {
-      tx = e.clientX / window.innerWidth;
-      ty = e.clientY / window.innerHeight;
+      tx = (e.clientX / window.innerWidth - 0.5) * 1.6;
+      ty = e.clientY / window.innerHeight - 0.5;
+      if (fine && portraitRef.current) {
+        const px = e.clientX / window.innerWidth - 0.5;
+        const py = e.clientY / window.innerHeight - 0.5;
+        portraitRef.current.style.rotate = `${px * 3}deg`;
+        portraitRef.current.style.translate = `${px * 14}px ${py * 10}px`;
+      }
+    };
+
+    /* Hero scroll-away scrub, test values: letters spread/rotate/
+       fade, portrait scales 1 -> 1.12. */
+    const section = sectionRef.current;
+    const ltrs = section ? Array.from(section.querySelectorAll<HTMLElement>('.hh-ltr')) : [];
+    let scrubTicking = false;
+    const heroScrub = () => {
+      scrubTicking = false;
+      if (!section || reduceMotion) return;
+      const prog = Math.min(window.scrollY / Math.max(section.offsetHeight, 1), 1);
+      if (prog <= 0) return;
+      ltrs.forEach((l, i) => {
+        const dir = (i % 5) - 2;
+        l.style.animation = 'none';
+        l.style.transform = `translate(${dir * prog * 3.2}rem, ${-prog * (2 + (i % 3))}rem) rotate(${dir * prog * 4}deg)`;
+        l.style.opacity = String(1 - prog * 0.85);
+      });
+      if (portraitRef.current) portraitRef.current.style.scale = String(1 + prog * 0.12);
+    };
+    const onScroll = () => {
+      if (!scrubTicking) {
+        scrubTicking = true;
+        requestAnimationFrame(heroScrub);
+      }
     };
 
     resize();
@@ -123,17 +157,19 @@ export function HomeHero() {
       draw(0);
     } else {
       window.addEventListener('pointermove', onPointer, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       raf = requestAnimationFrame(loop);
     }
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
-    <section className="home-hero">
+    <section className="home-hero" ref={sectionRef}>
       <canvas ref={canvasRef} className="hh-dots" aria-hidden="true" />
       <div className="hh-top">
         <h2 className="hh-roles" aria-label="AI/ML Developer, Builder, Student, Contrarian">
@@ -157,9 +193,9 @@ export function HomeHero() {
           <Letters word="WAHID" delay={380} />
         </span>
       </h1>
-      <div ref={portraitRef} className="hh-portrait" data-cursor="native">
+      <div className="hh-portrait" data-cursor="native">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroCutout} alt="Abdul Wahid — portrait" />
+        <img ref={portraitRef} src={heroCutout} alt="Abdul Wahid — portrait" />
       </div>
       <div className="hh-melt" aria-hidden="true" />
       <p className="hh-scroll-cue">Scroll to enter</p>

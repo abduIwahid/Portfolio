@@ -7162,3 +7162,28 @@ html.custom-cursor-on [data-cursor="native"] * {
   .st-word { opacity: 1; transform: none; }
   [data-st-fade] { opacity: 1; transition: none; }
 }
+
+/* ===== Working principles: test-portfolio as-is (2026-12-26) ===== */
+.wp-principles { background: var(--surface); border-top: 1px dashed var(--border);
+  padding: clamp(5.5rem, 12vw, 8.875rem) clamp(1.25rem, 4vw, 3.5rem); }
+.wp-inner { max-width: 80rem; margin-inline: auto; }
+.wp-eyebrow { display: flex; align-items: center; gap: .5rem; margin: 0;
+  font-size: .8125rem; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .22em; color: var(--muted); }
+.wp-eyebrow::before { content: ""; width: .5rem; height: .5rem; border-radius: 9999px;
+  background: var(--accent); flex: none; }
+.wp-heading { font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  font-weight: 400; letter-spacing: 0; line-height: 1.12; font-size: 2.25rem;
+  max-width: 18ch; margin: 1.3125rem 0 0; color: var(--foreground); }
+@media (min-width: 640px) { .wp-heading { font-size: 3rem; } }
+@media (min-width: 1024px) { .wp-heading { font-size: 4.5rem; } }
+.wp-grid { margin-top: 3.4375rem; display: grid; grid-template-columns: 1fr;
+  gap: 2.125rem 3.4375rem; }
+@media (min-width: 640px) { .wp-grid { grid-template-columns: repeat(3, 1fr); } }
+.wp-principle { border-top: 1px dashed var(--border); padding-top: 2.125rem;
+  display: flex; flex-direction: column; height: 100%; }
+.wp-idx { font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem; color: var(--accent); }
+.wp-principle h3 { margin: 1.3125rem 0 0; font-size: 1.25rem; font-weight: 600;
+  line-height: 1.25; color: var(--foreground); }
+.wp-principle p { margin: .75rem 0 0; font-size: 1rem; line-height: 1.625; color: var(--muted); }

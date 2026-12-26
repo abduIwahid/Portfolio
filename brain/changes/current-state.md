@@ -119,3 +119,6 @@ Portfolio source implementation created on 2026-10-14. Session 03 completed on 2
 
 ## 2026-12-26 — CV updated with Cloud DevFest 2026 (session 35)
 - The downloadable CV and the /cv page both carry Cloud DevFest 2026 (Participant, December 2026, Google Developer Group Cloud · Islamabad, Pakistan) at the top of the activities list; /cv Activities now matches the PDF's Extracurricular Activities including COMBITS HackSphere '26, and About Community shows the same DevFest entry. Session: `brain/changes/sessions/2026-12-26-35-cv-devfest.md`.
+
+## 2026-12-26 — CV page projects reordered (session 36)
+- The /cv Projects section lists WhyRisk, Apna Kiryana, Study Hub and Plan Banao in that order; the owner has not yet picked a fifth. DigitNet and Relief Planner remain on /projects. Session: `brain/changes/sessions/2026-12-26-36-cv-projects.md`.

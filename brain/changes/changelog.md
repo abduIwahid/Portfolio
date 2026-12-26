@@ -150,3 +150,6 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — CV updated with Cloud DevFest 2026 (session 35)
 - **Change:** `public/CV.pdf` replaced with the owner's updated CV — "Participant — Cloud DevFest 2026" (December 2026, Google Developer Group Cloud · Islamabad, Pakistan) now heads Extracurricular Activities, same format, no extra detail line → **Reason:** owner order → **Affected Area:** `public/CV.pdf` → **Evidence:** both PDF pages rendered and visually checked before shipping; links clickable → **Status:** Verified.
 - **Change:** /cv page Activities synced to the PDF (DevFest first, HackSphere '26 added, organization wording matched) and the same DevFest entry added to About Community via `content/profile.ts` → **Affected Area:** `app/cv/page.tsx`, `content/profile.ts` → **Status:** Verified live after deploy (see session file).
+
+## 2026-12-26 — CV page projects reordered (session 36)
+- **Change:** `CV_PROJECT_SLUGS` in `app/cv/page.tsx` is now WhyRisk, Apna Kiryana, Study Hub, Plan Banao (owner-chosen order); DigitNet and Relief Planner removed from the /cv list only → **Reason:** owner order → **Affected Area:** `app/cv/page.tsx` → **Status:** Verified live after deploy (see session file).

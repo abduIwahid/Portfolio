@@ -178,3 +178,7 @@ The footer name animation now replays on every page load, refresh and route chan
 ## 2026-12-26 — Session 44: Header corners/transparent + full-screen layout
 
 - **Change:** Header full viewport width (nav left corner, aw mark exact centre via 1fr auto 1fr, toggle+Hire me right corner), test header design exact (transparent→frosted blur past 40px, uppercase letterspaced nav, accent underline sweep), layout full-screen like test (--content 120rem, 40px gutters; container 1360@1440, 1840@1920), gallery collapsed-panel content leak fixed + vertical labels → **Reason:** owner orders → **Affected Area:** `components/site-header.tsx`, `components/project-gallery.tsx`, `app/globals.css` → **Evidence:** build pass, headless measured/screenshots v16-*.png, overflow 0 → **Status:** Verified locally, push pending.
+
+## 2026-12-26 — Session 45: Hero/header breathing space
+
+- **Change:** Hero content pushed down from fixed header (hh-top padding-top 8rem test proportion, 7rem short heights, mobile 6.5rem; portrait 78svh cap, name 24vw cap; hero full 100svh) → **Reason:** owner order (header/landing too joined) → **Affected Area:** `app/globals.css` → **Evidence:** build pass, headless dark 1440×900/1366×768/390×844 measured gaps, overflow 0, screenshots v17-hero-gap-*.png → **Status:** Verified locally, push pending.
